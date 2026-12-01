@@ -1,0 +1,97 @@
+# Tra cứu — bộ skill 4S
+
+Trang này để tra khi đã cài xong. Cài đặt và ví dụ dùng hằng ngày nằm ở [README.md](README.md).
+
+## Bốn luật
+
+| Mã | Luật | Phép thử nhanh |
+|:---|:---|:---|
+| `S1` | **Sạch Việc**: mỗi file, mỗi hàm làm đúng một việc | File này có lý do thứ hai để phải sửa không? Có thì tách |
+| `S2` | **Sát Nơi**: code của một việc nằm ở một chỗ | Muốn sửa việc này phải mở mấy chỗ? |
+| `S3` | **Suôn Dòng**: dữ liệu đi một chiều, tầng trong không import tầng ngoài | Có import ngược tầng, import vòng, hay ghi/emit giữa dòng xử lý không? |
+| `S4` | **Số Danh**: mọi log lỗi và `catch` kèm `[module.ham]` | Đọc dòng log có biết ngay file nào, hàm nào không? |
+
+Giới hạn cứng: file ≤ 200 dòng (`L200`), hàm ≤ 30 dòng (`L30`). Vi phạm có chủ ý thì khai bằng
+comment `// shortcut: [mã luật] <giới hạn đang chấp nhận>, <khi nào phải nâng cấp>`.
+
+Tầng kiến trúc (mũi tên là "được phép import"):
+
+```
+UI → Controller → Use Case → Entity
+Controller → Infrastructure (DB, API ngoài, cache) → Entity
+```
+
+## Ba cấp độ
+
+| Cấp | Lệnh | Hành vi |
+|:---|:---|:---|
+| **lite** | `/4s lite` | Làm đúng yêu cầu, vi phạm 4S chỉ nêu ở cuối câu trả lời |
+| **full** | `/4s` | Mặc định. Luật là luật cứng: vi phạm phải sửa hoặc khai `shortcut:` |
+| **ultra** | `/4s ultra` | Như full, thêm phản biện yêu cầu trước khi làm, không tự khai `shortcut:` khi chưa được đồng ý |
+
+Cấp giữ nguyên tới khi đổi hoặc hết session. Ba cổng `LEX`, `ASK`, `FIX` áp dụng ở cả ba cấp.
+
+## Chín skill
+
+| Skill | Loại | Việc |
+|:---|:---|:---|
+| `4s` | chế độ, bật suốt session | Luật viết code. Cấp `lite`, `full` (mặc định), `ultra` |
+| `4s-flow` | luồng hệ thống | Năm bước, hỏi dồn một chỗ, kỷ luật context, khi nào xoá context |
+| `4s-interview` | quy trình trước khi sửa | Hỏi cho ra chuyện: vòng, cây quyết định, chốt nghĩa vào `LEXICON.md` |
+| `4s-lexicon` | sửa `LEXICON.md` | Tạo và bảo trì từ điển dự án |
+| `4s-review` | báo cáo một lần | Review một thay đổi |
+| `4s-check` | báo cáo một lần | Kiểm cả repo, phép kiểm `C1`–`C8` |
+| `4s-debt` | báo cáo một lần | Sổ nợ: gom các comment `shortcut:` |
+| `4s-ui-debug` | quy trình | Bug UI: trình duyệt thật trước, code sau |
+| `4s-help` | thẻ tra cứu | Cấp độ, lệnh, mã luật |
+
+Mỗi skill nằm ở `.dsh/skills/<tên>/SKILL.md`. Mỗi file làm một việc và không quá 200 dòng. Sửa một
+luật thì mở đúng file gốc của luật đó; các file khác chỉ trỏ về, không chép lại.
+
+## Gõ gì, ra gì
+
+| Bạn muốn | Gõ | Nó có sửa code? |
+|:---|:---|:---|
+| Xem lại toàn bộ lệnh | `/4s-help` | không |
+| Tạo, sửa từ điển dự án | `/4s-lexicon` | không (chỉ `LEXICON.md`) |
+| Chốt nghĩa một từ đang hiểu hai kiểu | `/4s-interview` | không (trừ bản nháp ở nhánh riêng) |
+| Kiểm cả repo đang lệch chuẩn ở đâu | `/4s-check` | không |
+| Soát thay đổi trước khi commit | `/4s-review` | không |
+| Xem còn nợ tạm gì | `/4s-debt` | không |
+| Bug giao diện | `/4s-ui-debug` | chỉ sau khi bạn duyệt |
+| Không biết đang ở bước nào | `/4s-flow` | không |
+| Muốn nhẹ tay | `/4s lite` | — |
+| Muốn gắt nhất | `/4s ultra` | — |
+| Tắt 4S trong phiên này | nói `stop 4s` | — |
+
+## Khi có chuyện
+
+| Chuyện | Làm gì |
+|:---|:---|
+| Nó hỏi nhiều quá | Đó là hỏi dồn một chỗ, để khỏi sửa lại code vừa viết. Gõ `cứ làm theo đề xuất` |
+| Nó cứ đòi tạo `LEXICON.md` | Đúng luật. Chạy `/4s-lexicon` một lần, sau đó nó thôi nhắc |
+| Nó báo lỗi mà không sửa | Đúng luật. Gõ `sửa đi` để duyệt |
+| Nó sửa sai hướng | Gõ `dừng, mình muốn ...` rồi nói lại. Đừng để nó sửa tiếp trên nền cái sai |
+| Trả lời lan man, quên việc cũ | Phiên đã dài. Gõ `/4s-flow` để nó nói nên làm gì tiếp, thường là mở phiên mới |
+| Gõ `/4s-help` không ra gì | Skill chỉ đọc lúc khởi động: đóng agent, mở lại. Vẫn không ra thì cài lại Bước 2 ở README |
+| Muốn bỏ hẳn 4S | Nói `stop 4s`. Bật lại: `/4s` |
+
+## Bắt đầu với một repo lạ
+
+`/4s-lexicon` một lần để có `LEXICON.md`, rồi `/4s-check` để biết đang lệch đâu, và `/4s-review`
+trước mỗi lần merge. Trình tự và ví dụ từng bước: [README.md](README.md).
+
+## Cấu trúc repo
+
+```
+.dsh/skills/          chín skill, mỗi skill một thư mục
+  4s/SKILL.md         bản gốc của bốn luật, giới hạn, nợ, ba cổng
+  4s-lexicon/         từ điển + LEXICON.template.md
+  ...
+README.md             hướng dẫn: vì sao, dành cho ai, cài, dùng hằng ngày
+SKILLS.md             trang này
+```
+
+## Giấy phép
+
+MIT. Xem [LICENSE](LICENSE).
