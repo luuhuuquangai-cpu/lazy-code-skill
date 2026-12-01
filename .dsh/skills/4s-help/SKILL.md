@@ -85,3 +85,4 @@ Sửa luật thì mở đúng một file này, các file khác chỉ trỏ về:
 | Cách hỏi, cây quyết định, chốt nghĩa, chưa trả lời thì dừng | `4s-interview` |
 | Cấu trúc `LEXICON.md`, 7 phần, một từ một nghĩa, một khái niệm một tên | `4s-lexicon` |
 | Kiểm từ điển sau khi sửa bug | `4s-lexicon` mục 8 |
+| Bản đồ việc → nơi ở, luồng, ba phép kiểm bản đồ | `4s-lexicon` mục 9, 10 |

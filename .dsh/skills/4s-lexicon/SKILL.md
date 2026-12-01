@@ -6,7 +6,8 @@ description: >
   Ghi từ vựng nghiệp vụ, tên tầng kiến trúc, việc nào nằm ở file nào, đơn vị đo. Skill 4s gọi
   skill này khi repo chưa có từ điển. Dùng khi một từ bị hiểu hai kiểu, khi đặt tên module hay
   feature, khi cần chốt nghĩa thuật ngữ. Triggers: "từ điển dự án", "thống nhất định nghĩa",
-  "lexicon", "glossary", "thuật ngữ", "hiểu sai ý nhau", /4s-lexicon.
+  "lexicon", "glossary", "thuật ngữ", "hiểu sai ý nhau", "bản đồ việc", "việc này nằm ở đâu",
+  /4s-lexicon.
 ---
 
 # Từ điển dự án (`LEX`)
@@ -109,6 +110,8 @@ repo, xoá dòng ví dụ khi đã điền thật. Mẫu để riêng file để
    định. Skill này chỉ nhận câu trả lời đã chốt rồi ghi, không tự soạn phiếu hỏi.
 4. **Ghi cả từ đã thống nhất mà code đang làm SAI.** Đó là bug thật, ghi vào mục 6 kèm mã `LEX`.
 5. Dừng lại khi hết từ gây tranh cãi. Từ điển 15 mục từ đúng nghĩa tốt hơn 100 mục từ sao chép.
+6. Điền mục 3 rồi mục 4 của mẫu theo mục 9 và 10 dưới đây. Mục 3 trước, vì bảng việc dùng tên
+   tầng.
 
 ## 7. Đơn vị và định dạng — luôn ghi rõ (mục 7 của mẫu)
 
@@ -125,8 +128,9 @@ Chỉ một dòng trong từ điển chặn được bug đó.
 
 ## 8. Ranh giới
 
-- Từ điển chỉ chứa **định nghĩa**, không chứa hướng dẫn code, không chứa TODO, không chứa lịch sử.
-  Nó phình ra là vì bị dùng sai mục đích.
+- Từ điển chỉ chứa **sự thật đang đúng**: định nghĩa từ (mục 2, 5, 7), tên tầng thật (mục 3), việc
+  nằm ở đâu (mục 4), nghĩa đã chốt (mục 6). Không chứa hướng dẫn code, TODO, lịch sử, kế hoạch. Nó
+  phình ra là vì bị dùng sai mục đích.
 - Skill này **sửa được** `LEXICON.md` (đó là việc của nó). Không sửa file code khác.
 - Từ điển lệch code (code làm khác định nghĩa) → **code sai**, hoặc từ điển sai. Không được để lệch.
   Sửa cái nào cũng phải nói rõ đã sửa cái nào.
@@ -140,3 +144,41 @@ Chỉ một dòng trong từ điển chặn được bug đó.
 - Từ điển là của con người. Nghĩa lấy thẳng từ code hay schema thì agent ghi và báo một dòng.
   Nghĩa phải chọn giữa hai cách hiểu thì người chốt, ghi tên vào mục 6.
 - Người đọc từ điển không bắt buộc biết code. Câu nào chỉ dev hiểu thì câu đó viết lại.
+
+## 9. Tầng kiến trúc — mục 3 của mẫu
+
+Mục đích: **một file được phép import gì, và thư mục thật tên là gì.** Thiếu mục 3 thì `S3` không
+kiểm được, và agent tự nghĩ ra tầng.
+
+- Một dòng cho mỗi tầng **có thật**. Tầng dự án không có thì ghi `không có` — ghi ra để agent
+  không tự tạo nó.
+- Cột **File mẫu** là file thật đang chạy, không phải file sẽ viết. Đây là chỗ người mới nhìn một
+  lần là hiểu tầng đó trông thế nào.
+- **Entry point không phải tầng mới.** Job nền, CLI, event, webhook đều là Controller: ghi ở mục 4
+  cột **Vào từ đâu**. Thêm tầng thứ sáu là phá 4S, không phải làm rõ.
+- Đổi tên thư mục tầng thì sửa mục 3 cùng lúc với code, một lần, không để lệch.
+
+## 10. Bản đồ việc — mục 4 của mẫu
+
+Mục đích: **từ một việc hoặc từ một file, tới đúng chỗ trong một lần tra.** Bản đồ này thay cho
+việc tóm tắt code: nó chỉ ghi *hình dạng* (việc nào ở đâu, gọi tiếp cái gì), nên chỉ đổi khi hình
+dạng đổi — không đổi theo từng commit. Đó là lý do nó không mục.
+
+**Quy ước tên, để tra ngược miễn phí:** tên file chính = tên việc, bỏ dấu, gạch dưới:
+`thêm thiết bị` → `them_thiet_bi.js`. Việc → file tra bảng; file → việc đọc tên file. Áp cho file
+mới; file cũ giữ tên cũ và ghi đúng như nó là.
+
+**Cập nhật khi hình dạng đổi:** thêm, xoá, đổi tên file chính; thêm hoặc bỏ entry point; tách hoặc
+gộp miền; đổi tên việc. **Không cập nhật** khi sửa thân hàm, đổi chữ, đổi màu — bản đồ đổi theo
+hình dạng, không theo code.
+
+**Tách khi lớn:** bảng vượt ~30 dòng thì `LEXICON.<miền>.md`, `LEXICON.md` giữ mục lục miền. Dưới
+30 dòng để nguyên một bảng: tách sớm chỉ tạo thêm chỗ phải cập nhật.
+
+**Ba phép kiểm bản đồ** — chạy khi `4s-check`, hoặc khi nghi bản đồ đã cũ:
+
+| Mã | Kiểm | Sai thì |
+|:---|:---|:---|
+| `M1` | mọi file code (trừ entry, config, test) có đúng một dòng trong bảng việc | file mồ côi: thiếu dòng, hoặc file thừa phải xoá |
+| `M2` | mọi đường dẫn ở mục 3 và 4 tồn tại thật | bản đồ trỏ file đã xoá hoặc đã đổi tên |
+| `M3` | mỗi việc có đúng một **File chính** | việc bị rải nhiều nơi (`S2`) |

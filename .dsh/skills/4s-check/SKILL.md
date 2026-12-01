@@ -17,6 +17,8 @@ Kiểm repo như người vừa nhận bàn giao và sẽ bị gọi dậy khi n
 - Kiểm phần người dùng chỉ định: một thư mục, một package, hoặc cả repo. Không chỉ định: cả repo.
 - Đọc `LEXICON.md` (tên tầng thật ở mục 3, danh từ nghiệp vụ ở mục 2), README, entry point
   (main, route, handler, job, CLI). Không có `LEXICON.md`: ghi `C7` FAIL, vẫn kiểm tiếp.
+- Đối chiếu bản đồ với code: file mồ côi, đường dẫn chết, hai file chính cho một việc — ba phép
+  kiểm `M1`–`M3` ở `4s-lexicon` mục 10. Lệch nhau thì báo, không tự sửa `LEXICON.md`.
 - Repo lớn: đi sâu ở chỗ sai tốn nhất (tiền, auth, ghi dữ liệu, job nền), không đọc từng file.
   Nói rõ phần nào chưa đọc.
 
