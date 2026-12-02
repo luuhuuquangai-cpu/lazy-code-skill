@@ -44,8 +44,8 @@ Muốn kiểm cả repo thì dùng `4s-check`.
    là bug đó; không có → phát hiện `LEX`. Nếu bug đáng lẽ phải sinh ra dòng đó mà diff không có →
    phát hiện `LEX` (bug sẽ quay lại).
 9. **Gọn và giới hạn:** dòng không cần tồn tại (code chết, option không ai dùng, wrapper chỉ
-   chuyển tiếp, interface một bản cài, dependency mới cho vài dòng); file sau thay đổi trên 200
-   dòng hoặc hàm mới trên 30 dòng mà không khai `SC`; `shortcut:` mới không nêu khi nào nâng cấp.
+   chuyển tiếp, interface một bản cài, dependency mới cho vài dòng); file sau thay đổi trên 300
+   dòng hoặc hàm mới trên 40 dòng mà không khai `SC`; `shortcut:` mới không nêu khi nào nâng cấp.
 
 ## 3. Kiểm trước khi báo
 

@@ -2,7 +2,7 @@
 name: 4s-check
 description: >
   Kiểm cả repo theo 4S: file thùng rác (utils/helpers), một việc rải nhiều nơi, import ngược
-  tầng, log lỗi và catch thiếu tên module, file quá 200 dòng, hàm quá 30 dòng, từ chưa có trong
+  tầng, log lỗi và catch thiếu tên module, file quá 300 dòng, hàm quá 40 dòng, từ chưa có trong
   LEXICON.md, nợ shortcut không có điều kiện nâng cấp. Báo cáo xếp hạng, đánh số, không sửa code.
   Dùng cho "kiểm tra 4s", "audit 4s", "repo có đạt 4s không", trước khi merge hoặc bàn giao,
   /4s-check.
@@ -70,16 +70,16 @@ git grep -l -i -e '<danh_tu>' -- '*.js' '*.ts' '*.py'
 Hơn 5 file ở hơn 2 thư mục khác nhau → WARN. Cùng một luật (phép tính, điều kiện) viết ở hai
 nơi → FAIL, vì hai bản sẽ lệch nhau.
 
-**`C5` `L200` file quá 200 dòng**
+**`C5` `L300` file quá 300 dòng**
 
 ```
 git grep -c -e '^' -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.vue' '*.py'
 ```
 
-Đọc các file trên 200 dòng. Làm nhiều việc → FAIL, tách theo việc. Làm một việc và có `SC` →
+Đọc các file trên 300 dòng. Làm nhiều việc → FAIL, tách theo việc. Làm một việc và có `SC` →
 không phải phát hiện. Làm một việc, không có `SC` → WARN.
 
-**`C6` `L30` hàm quá 30 dòng → WARN**
+**`C6` `L40` hàm quá 40 dòng → WARN**
 
 Không đếm tự động chắc chắn được. Đọc các file lớn nhất từ `C5`. Chỉ báo hàm vừa dài vừa làm
 nhiều bước; bảng tra cứu dài là bình thường. Ghi "đã đọc N/M file".
@@ -88,17 +88,14 @@ nhiều bước; bảng tra cứu dài là bình thường. Ghi "đã đọc N/M
 
 Không có `LEXICON.md` → FAIL. Có rồi: so 10 danh từ xuất hiện nhiều nhất trong tên file, thư
 mục, bảng với từ điển. Danh từ thiếu định nghĩa → WARN. Một từ có hai nghĩa → FAIL.
-Mục từ thiếu bất kỳ phần nào trong **7 phần** (Từ, Nghĩa, Ví dụ, KHÔNG phải, Tránh dùng, Nơi ở,
+Dòng từ thiếu bất kỳ phần nào trong **7 phần** (Từ, Nghĩa, Ví dụ, KHÔNG phải, Tránh dùng, Nơi ở,
 Chủ) → WARN. Nghĩa viết tắt hoặc dùng từ kỹ thuật chưa giải thích, người không biết code không
 đọc hiểu → WARN (xem `4s-lexicon` mục 2, 3, 4).
 
 **`C8` `SC` nợ không có điều kiện nâng cấp → WARN**
 
-```
-git grep -nE '(#|//|/[*]|--) ?(shortcut|ponytail):' -- ':!*.md'
-```
-
-Dòng nào không nêu "khi nào phải nâng cấp" → WARN. Danh sách đầy đủ: skill `4s-debt`.
+Chạy lệnh quét của `4s-debt` mục Quét (đó là bản gốc; thêm marker mới thì sửa ở đó). Dòng nào
+không nêu "khi nào phải nâng cấp" → WARN. Danh sách đầy đủ: skill `4s-debt`.
 
 ## 3. Kiểm trước khi báo
 

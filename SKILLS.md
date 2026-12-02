@@ -4,6 +4,8 @@ Trang này để tra khi đã cài xong. Cài đặt và ví dụ dùng hằng n
 
 ## Bốn luật
 
+> Bản sao gọn của `4s` mục 3, 4, 5. Sửa luật thì sửa ở đó, không sửa ở đây.
+
 | Mã | Luật | Phép thử nhanh |
 |:---|:---|:---|
 | `S1` | **Sạch Việc**: mỗi file, mỗi hàm làm đúng một việc | File này có lý do thứ hai để phải sửa không? Có thì tách |
@@ -11,8 +13,9 @@ Trang này để tra khi đã cài xong. Cài đặt và ví dụ dùng hằng n
 | `S3` | **Suôn Dòng**: dữ liệu đi một chiều, tầng trong không import tầng ngoài | Có import ngược tầng, import vòng, hay ghi/emit giữa dòng xử lý không? |
 | `S4` | **Số Danh**: mọi log lỗi và `catch` kèm `[module.ham]` | Đọc dòng log có biết ngay file nào, hàm nào không? |
 
-Giới hạn cứng: file ≤ 200 dòng (`L200`), hàm ≤ 30 dòng (`L30`). Vi phạm có chủ ý thì khai bằng
-comment `// shortcut: [mã luật] <giới hạn đang chấp nhận>, <khi nào phải nâng cấp>`.
+Giới hạn: file ≤ 300 dòng (`L300`), hàm ≤ 40 dòng (`L40`). Vượt giới hạn mà file vẫn làm đúng một
+việc là chuyện bình thường — khai `SC` rồi đi tiếp. Vi phạm có chủ ý thì khai bằng comment
+`// shortcut: [mã luật] <giới hạn đang chấp nhận>, <khi nào phải nâng cấp>`.
 
 Tầng kiến trúc (mũi tên là "được phép import"):
 
@@ -22,6 +25,8 @@ Controller → Infrastructure (DB, API ngoài, cache) → Entity
 ```
 
 ## Ba cấp độ
+
+> Bản sao gọn của `4s` mục 9. Sửa ở đó, không sửa ở đây.
 
 | Cấp | Lệnh | Hành vi |
 |:---|:---|:---|
@@ -45,8 +50,24 @@ Cấp giữ nguyên tới khi đổi hoặc hết session. Ba cổng `LEX`, `ASK
 | `4s-ui-debug` | quy trình | Bug UI: trình duyệt thật trước, code sau |
 | `4s-help` | thẻ dẫn đường | Hỏi bạn đang ở đâu rồi chỉ đúng nhánh: mới bắt đầu / đã có dự án / chỉ cần tra |
 
-Mỗi skill nằm ở `.dsh/skills/<tên>/SKILL.md`. Mỗi file làm một việc và không quá 200 dòng. Sửa một
+Mỗi skill nằm ở `.dsh/skills/<tên>/SKILL.md`. Mỗi file làm một việc và không quá 300 dòng. Sửa một
 luật thì mở đúng file gốc của luật đó; các file khác chỉ trỏ về, không chép lại.
+
+## Mã khác
+
+Không có bảng này thì các mã dưới đây không tra được ở đâu cả.
+
+| Mã | Nghĩa | Bản gốc |
+|:---|:---|:---|
+| `LEX` | cổng từ điển: đọc `LEXICON.md` trước mọi task code | `4s` mục 0.1 |
+| `ASK` | cổng hỏi lại: `ASK-1` nghĩa từ, `ASK-2` ranh giới hành vi, `ASK-3` phạm vi nơi sửa | `4s` mục 0.2, `4s-interview` mục 2 |
+| `FIX` | cổng báo lỗi: chẩn đoán + đề xuất, chờ duyệt rồi mới sửa | `4s` mục 0.3 |
+| `FLOW` | luồng năm bước: HỎI → CHỐT → LÀM → KIỂM → GHI LẠI | `4s-flow` mục 1 |
+| `GATE` | hỏi dồn một chỗ: mọi câu hỏi thuộc bước 1 | `4s-flow` mục 2 |
+| `CTX` | kỷ luật context: vùng còn sáng ~150k token, năm lựa chọn ở ranh giới bước | `4s-flow` mục 3 |
+| `SC` | vi phạm có khai báo bằng comment `shortcut:` | `4s` mục 5 |
+| `C1`–`C8` | tám phép kiểm của `/4s-check` | `4s-check` mục 2 |
+| `M1`–`M3` | ba phép kiểm bản đồ việc trong `LEXICON.md` | `4s-lexicon` mục 10 |
 
 ## Gõ gì, ra gì
 

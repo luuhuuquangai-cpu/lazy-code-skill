@@ -37,9 +37,9 @@ Trước khi sửa, tự hỏi: **có chỗ nào mình đang phải đoán khôn
 - `ASK-2` không rõ hành vi: khi nào chạy, lỗi thì làm gì, ai được làm
 - `ASK-3` không rõ phải sửa chỗ nào, có được đổi dữ liệu đã lưu không
 
-Hỏi dồn một chỗ, trước khi code. Đang code mà thấy cần hỏi thì dừng, quay lại hỏi cho hết rồi mới
-code tiếp; ngoại lệ là phát hiện điều mới **làm đổi hẳn yêu cầu**. Chưa có câu trả lời thì không
-sửa gì. Ba thứ này là bản gốc ở `4s-flow` mục 2 và `4s-interview` mục 1, 8.
+Hỏi dồn một chỗ, trước khi code (`4s-flow` mục 2). Đang code mà thấy cần hỏi thì dừng, quay lại
+hỏi cho hết rồi mới code tiếp; ngoại lệ là phát hiện điều mới **làm đổi hẳn yêu cầu**. Chưa có câu
+trả lời thì không sửa gì (`4s-interview` mục 8). Ba dấu hiệu trên định nghĩa ở `4s-interview` mục 2.
 
 Chốt nghĩa xong mới code (`4s-flow` bước 2). Nghĩa ghi bằng lời đời thường để người không biết
 code cũng hiểu (`4s-lexicon`).
@@ -118,16 +118,17 @@ log kèm tên, hoặc ném lại một lỗi có tên trong thông điệp.
 }
 ```
 
-## 4. Giới hạn cứng
+## 4. Giới hạn
 
-| Mã | Giới hạn |
-|:---|:---|
-| `L200` | 1 file ≤ 200 dòng |
-| `L30` | 1 hàm ≤ 30 dòng |
+| Mã | Giới hạn | Vượt thì |
+|:---|:---|:---|
+| `L300` | 1 file ≤ 300 dòng | file làm **hai việc** → phải tách; làm **một việc** → WARN, khai `SC` |
+| `L40` | 1 hàm ≤ 40 dòng | WARN; chỉ báo khi hàm vừa dài vừa làm nhiều bước |
 
-Tách theo việc, không tách theo số dòng, và không tạo helper chỉ để hàm ngắn lại. File vượt
-giới hạn mà vẫn làm đúng một việc: để nguyên, khai `SC`. File nhỏ mà làm hai việc: tách.
-File cũ ngoài scope vượt giới hạn: không sửa, chỉ nêu ở cuối câu trả lời.
+Chỉ dòng vượt giới hạn **kèm việc thứ hai** mới là lỗi phải sửa. Vượt giới hạn mà vẫn làm đúng
+một việc là chuyện bình thường — khai `SC` rồi đi tiếp. Tách theo việc, không tách theo số dòng,
+và không tạo helper chỉ để hàm ngắn lại. File cũ ngoài scope vượt giới hạn: không sửa, chỉ nêu ở
+cuối câu trả lời.
 
 ## 5. Nợ có khai báo (`SC`)
 

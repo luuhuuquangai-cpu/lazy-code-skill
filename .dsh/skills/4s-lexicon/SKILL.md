@@ -1,4 +1,4 @@
----
+﻿---
 name: 4s-lexicon
 description: >
   Tạo và bảo trì LEXICON.md ở gốc repo: từ điển chung viết bằng lời đời thường để người không
@@ -18,7 +18,7 @@ Một từ điển đạt chuẩn khi **người không biết code đọc cũng
 hàng, người mới vào team. Chỉ dev đọc được thì đó là tài liệu kỹ thuật, không phải từ điển —
 và người không hiểu sẽ đoán, đoán sai thì yêu cầu sai, code viết đúng cũng thành sai.
 
-File: `LEXICON.md` ở gốc repo. Một file, một chỗ (`S2`). Vượt 200 dòng thì tách theo miền
+File: `LEXICON.md` ở gốc repo. Một file, một chỗ (`S2`). Vượt 300 dòng thì tách theo miền
 nghiệp vụ: `LEXICON.devices.md`, `LEXICON.billing.md`, giữ `LEXICON.md` làm mục lục.
 
 ## 1. Vòng đời
@@ -36,7 +36,8 @@ Trong lúc code
 Sửa bug
   └─ bug này có phải vì hai người hiểu khác nhau một từ, hay một đơn vị?
      └─ KHÔNG (code sai): sửa code, KHÔNG đụng từ điển
-     └─ CÓ: sửa mục 2 (làm rõ) hoặc mục 7 (đơn vị), rồi thêm dòng mục 6 ghi lý do là bug đó
+     └─ CÓ: người dùng đã duyệt (`FIX`, mục 8) → sửa mục 2 (làm rõ) hoặc mục 7 (đơn vị),
+        rồi thêm dòng mục 6 ghi lý do là bug đó
 
 Review / kiểm repo
   └─ từ mới trong code chưa có trong LEXICON.md → phát hiện `LEX` (nên sửa)
@@ -51,9 +52,9 @@ lúc gọi `khách hàng`, lúc gọi `client`, lúc gọi `user`, lúc gọi `a
 thứ — code sẽ có bốn chỗ xử lý cùng một việc. Chọn một tên, ghi các tên còn lại vào **Tránh
 dùng**. Đây là `S2` áp cho ngôn ngữ: một khái niệm nằm ở một tên.
 
-## 2. Mỗi mục từ có đúng 7 phần
+## 2. Mỗi dòng từ có đúng 7 phần
 
-Thiếu phần nào thì mục từ đó chưa dùng được:
+Thiếu phần nào thì dòng từ đó chưa dùng được:
 
 | Phần | Trả lời câu hỏi | Viết thế nào |
 |:---|:---|:---|
@@ -70,11 +71,11 @@ Thiếu phần nào thì mục từ đó chưa dùng được:
 hai thứ đó khác nhau và code sẽ sai nếu lẫn. Người không biết code không đọc được schema,
 nên với họ **Ví dụ** chính là phần giải thích.
 
-## 3. Bài kiểm: mục từ này đã dùng được chưa
+## 3. Bài kiểm: dòng từ này đã dùng được chưa
 
 Hỏi ba câu. Trượt một câu là phải viết lại, không phải viết thêm:
 
-1. **Người ngoài đọc hiểu không?** Đưa mục từ cho một người không biết code trong dự án. Họ
+1. **Người ngoài đọc hiểu không?** Đưa dòng từ cho một người không biết code trong dự án. Họ
    phải nói lại được nghĩa bằng lời của họ, và chỉ đúng một thứ trong hai thứ dễ lẫn.
 2. **Phân biệt được với từ gần nghĩa không?** Nếu bỏ phần **KHÔNG phải** đi mà người đọc vẫn
    không lẫn, thì phần đó chưa viết đúng chỗ đau.
@@ -91,14 +92,14 @@ Hỏi ba câu. Trượt một câu là phải viết lại, không phải viết
 - Không viết tắt trong lần xuất hiện đầu: `API`, `DB`, `MQTT`, `CRUD` → viết rõ rồi mới viết tắt.
 - Không dùng "v.v.", "và tương tự", "như trên": người đọc không tự suy ra được, và agent sẽ tự
   suy ra theo kiểu khác.
-- Mỗi mục từ **tự đứng một mình**: đọc riêng vẫn hiểu, không phải đọc mục khác trước.
+- Mỗi dòng từ **tự đứng một mình**: đọc riêng vẫn hiểu, không phải đọc mục khác trước.
 - Nói cái **KHÔNG phải** bằng tên của thứ dễ lẫn, không nói "không phải mấy cái khác".
 - Nghĩa lấy từ code mà người dùng chưa xác nhận thì ghi `(chưa xác nhận)` ngay sau nghĩa.
 
 ## 5. Mẫu `LEXICON.md`
 
 Sao nguyên khối mẫu ở [LEXICON.template.md](./LEXICON.template.md) vào `LEXICON.md` ở gốc
-repo, xoá dòng ví dụ khi đã điền thật. Mẫu để riêng file để luật ở đây không phình quá `L200`.
+repo, xoá dòng ví dụ khi đã điền thật. Mẫu để riêng file để luật ở đây không phình quá `L300`.
 
 ## 6. Cách điền lần đầu
 
@@ -109,7 +110,7 @@ repo, xoá dòng ví dụ khi đã điền thật. Mẫu để riêng file để
 3. **Cách hỏi là việc của skill `4s-interview`** (cổng `ASK`): hỏi theo vòng và theo cây quyết
    định. Skill này chỉ nhận câu trả lời đã chốt rồi ghi, không tự soạn phiếu hỏi.
 4. **Ghi cả từ đã thống nhất mà code đang làm SAI.** Đó là bug thật, ghi vào mục 6 kèm mã `LEX`.
-5. Dừng lại khi hết từ gây tranh cãi. Từ điển 15 mục từ đúng nghĩa tốt hơn 100 mục từ sao chép.
+5. Dừng lại khi hết từ gây tranh cãi. Từ điển 15 dòng từ đúng nghĩa tốt hơn 100 dòng từ sao chép.
 6. Điền mục 3 rồi mục 4 của mẫu theo mục 9 và 10 dưới đây. Mục 3 trước, vì bảng việc dùng tên
    tầng.
 

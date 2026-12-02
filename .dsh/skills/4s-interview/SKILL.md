@@ -16,16 +16,13 @@ sau không ai phải hỏi lại đúng câu đó.
 
 Skill này **không sửa code**. Việc của nó là hỏi, chốt, ghi.
 
-## 1. Luật quan trọng nhất: hỏi dồn một chỗ
+## 1. Luật hỏi dồn — bản gốc ở `4s-flow` mục 2
 
-**Mọi câu hỏi dồn vào một giai đoạn, trước khi code.** Hỏi rải rác trong lúc làm là điều tệ nhất:
-mỗi câu đến muộn là một lần sửa lại code vừa viết.
+Luật hỏi dồn một chỗ (`GATE`) **không viết lại ở đây**. Bản gốc duy nhất là `4s-flow` mục 2; sửa
+luật thì sửa chỗ đó, đừng sửa file này.
 
-- Vào giai đoạn hỏi thì hỏi cho hết. Ra khỏi giai đoạn hỏi là **không hỏi nữa**.
-- Đang code mà thấy cần hỏi → đó là dấu hiệu giai đoạn hỏi chưa xong. Dừng, quay lại hỏi cho
-  hết, rồi mới code tiếp. Không vừa code vừa hỏi.
-- Ngoại lệ duy nhất: phát hiện điều mới làm thay đổi hẳn yêu cầu. Khi đó nói rõ "cái này đổi yêu
-  cầu, cần chốt lại" rồi mới hỏi.
+Skill này lo phần **nội dung** của câu hỏi, bốn mục dưới: hỏi cái gì (mục 2), lấy câu trả lời ở
+đâu (mục 3), hỏi theo thứ tự nào (mục 4), đặt câu thế nào cho dễ trả lời (mục 5).
 
 ## 2. Ba loại mơ hồ phải hỏi
 

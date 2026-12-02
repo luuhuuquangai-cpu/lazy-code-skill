@@ -22,23 +22,26 @@ không in cả ba nhánh, không đoán.
 
 ## a) Mới bắt đầu
 
-| Bước | Gõ | Ra gì |
+Đây là đường đi riêng cho người mới, **không phải** năm bước của `/4s-flow`. Không cần nhớ thứ tự.
+
+| Lần lượt | Gõ | Ra gì |
 |:---|:---|:---|
-| 1 | `/4s-lexicon` | `LEXICON.md` — từ điển dự án, viết bằng lời đời thường |
-| 2 | nói việc muốn làm bằng lời thường | agent hỏi dồn một lượt; gõ `cứ làm theo đề xuất` là nó làm |
-| 3 | `/4s-review` | soát thay đổi trước khi commit |
-| 4 | `/4s-flow` khi thấy lạc | biết đang ở bước nào, nên hỏi hay nên làm |
+| đầu tiên | `/4s-lexicon` | `LEXICON.md` — từ điển dự án, viết bằng lời đời thường |
+| hằng ngày | nói việc muốn làm bằng lời thường | agent hỏi dồn một lượt; gõ `cứ làm theo đề xuất` là nó làm |
+| khi chưa rõ ý | `/4s-interview` | hỏi bạn cho ra chuyện trước khi viết code |
+| trước khi commit | `/4s-review` | soát thay đổi |
+| khi thấy lạc | `/4s-flow` | biết đang ở bước nào, nên hỏi hay nên làm |
 
 Chưa cài bộ skill: bốn bước cài ở `README.md`, mục "Cài một lần".
 
 ## b) Đã có dự án
 
-| Bước | Gõ | Ra gì |
+| Lần lượt | Gõ | Ra gì |
 |:---|:---|:---|
-| 1 | `/4s-check` | báo cáo cả repo: phải sửa / nên sửa / nhỏ, đánh số |
-| 2 | nói `sửa 2 và 5` | agent sửa đúng những mục bạn chọn |
-| 3 | `/4s-review` trước mỗi merge | soát riêng phần vừa đổi |
-| 4 | `/4s-debt` thỉnh thoảng | xem còn nợ `shortcut:` gì |
+| đầu tiên | `/4s-check` | báo cáo cả repo: phải sửa / nên sửa / nhỏ, đánh số |
+| tiếp theo | nói `sửa 2 và 5` | agent sửa đúng những mục bạn chọn |
+| trước mỗi merge | `/4s-review` | soát riêng phần vừa đổi |
+| thỉnh thoảng | `/4s-debt` | xem còn nợ `shortcut:` gì |
 
 `/4s-check` không sửa code: nó báo cáo rồi dừng, sửa là lượt sau.
 
@@ -46,7 +49,7 @@ Chưa cài bộ skill: bốn bước cài ở `README.md`, mục "Cài một l�
 
 | Muốn | Mở, gõ |
 |:---|:---|
-| Bảng đầy đủ: cấp độ, chín skill, mã `S1`–`S4`, khi có chuyện | `SKILLS.md` |
+| Bảng đầy đủ: cấp độ, chín skill, mã `S1`–`S4`, mã khác, khi có chuyện | `SKILLS.md` |
 | Đổi độ gắt | `/4s lite` · `/4s` · `/4s ultra` |
 | Bug giao diện, vỡ layout | `/4s-ui-debug` |
 | Tắt trong phiên này | nói `stop 4s` |

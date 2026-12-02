@@ -49,7 +49,8 @@ tuyên bố không có điểm mơ hồ".
 
 ## 2. Hỏi dồn một chỗ (`GATE`)
 
-Đây là luật quan trọng nhất của skill này, và là chỗ dễ vi phạm nhất:
+Đây là **bản gốc duy nhất** của luật hỏi dồn, và là chỗ dễ vi phạm nhất. `4s-interview` mục 1
+trỏ về đây, không chép lại:
 
 - **Mọi câu hỏi thuộc bước 1.** Vào bước 3 thì không hỏi nữa.
 - Đang làm mà thấy cần hỏi → **dừng, quay lại bước 1**, hỏi cho hết, rồi làm lại từ chỗ dừng.

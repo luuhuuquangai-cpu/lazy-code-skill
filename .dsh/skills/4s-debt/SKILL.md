@@ -6,7 +6,7 @@ description: >
   "4s debt", "còn nợ gì", "liệt kê shortcut", /4s-debt.
 ---
 
-Mỗi lần cố ý vi phạm 4S (file vượt 200 dòng, một file làm hai việc, tạm bỏ qua một tầng), skill
+Mỗi lần cố ý vi phạm 4S (file vượt 300 dòng, một file làm hai việc, tạm bỏ qua một tầng), skill
 `4s` bắt để lại một comment `shortcut:` nêu giới hạn và điều kiện nâng cấp. Skill này gom các
 comment đó vào một sổ, để món nợ tạm thời không âm thầm thành vĩnh viễn.
 
@@ -32,7 +32,7 @@ Một dòng mỗi món nợ, nhóm theo file:
 
 Cú pháp comment là `shortcut: [mã luật] <giới hạn>, <khi nào phải nâng cấp>`, nên lấy thẳng từ
 comment. Comment không ghi mã luật thì đoán từ nội dung (`S1` tách việc, `S2` gom chỗ, `S3` tầng,
-`S4` log, `L200`, `L30`), và đánh dấu `(đoán)`. Cần chủ nợ thì thêm `git blame -L<dòng>,<dòng>`.
+`S4` log, `L300`, `L40`), và đánh dấu `(đoán)`. Cần chủ nợ thì thêm `git blame -L<dòng>,<dòng>`.
 
 Gắn nhãn `không-điều-kiện` cho món nợ không nêu khi nào phải nâng cấp. Đó là những món sẽ mục.
 
