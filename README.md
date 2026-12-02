@@ -3,8 +3,25 @@
 **Nội quy code cho agent: viết ít code nhất mà vẫn giải quyết trọn vấn đề. Code còn lại phải tìm
 được, sửa được, và tự khai tên khi hỏng.**
 
-Chuẩn **4S** đóng gói thành 9 skill: cài một lần, dùng mỗi ngày. Trang này viết cho cả người không
-biết code: vì sao có bộ này, dành cho ai, cài thế nào, mỗi ngày gõ gì.
+Bộ **9 skill** đóng gói chuẩn **4S** — Sạch Việc, Sát Nơi, Suôn Dòng, Số Danh. Cài một lần, dùng
+mỗi ngày. Trang này viết cho cả người không biết code.
+
+## 30 giây hiểu bộ này
+
+| Câu hỏi | Trả lời |
+|:---|:---|
+| **Nó là gì** | Một bộ nội quy để agent tự theo, không phải nhắc lại: viết ít code, code ở đúng một chỗ, log lỗi có tên |
+| **Nó chặn cái gì** | Bốn kiểu hỏng hay gặp nhất của agent — [bảng ở mục Vì sao](#vì-sao-lazy-code-ra-đời) |
+| **Cài mất bao lâu** | 4 bước, khoảng 3 phút: chép một thư mục, thêm một dòng vào `AGENTS.md` |
+| **Dùng thế nào** | Gõ điều bạn muốn bằng lời thường. Còn mơ hồ thì nó hỏi một lượt, bạn gõ `a, b` là nó làm |
+| **Không dành cho** | Dự án làm một lần rồi bỏ, hoặc việc không phải code — lý do ở mục [Dành cho ai](#dành-cho-ai) |
+
+Còn lại trang này: vì sao có bộ này, dành cho ai, cài thế nào, mỗi ngày gõ gì.
+
+![Báo cáo /4s-check trên một project mẫu 6 file](docs/4s-check.png)
+
+*Ảnh thật: chạy `/4s-check` trên một project Node.js 6 file không có `LEXICON.md`. Bảy phát hiện, mỗi
+cái kèm file:dòng, cách sửa, và lý do phải sửa — đúng định dạng báo cáo của bộ skill.*
 
 ## Vì sao Lazy Code ra đời
 
@@ -38,6 +55,20 @@ Ba câu tóm cả bộ:
 
 **Không dành cho:** dự án làm một lần rồi bỏ (không cần từ điển, không cần nợ có khai báo), và việc
 không phải code (viết văn, dịch, tóm tắt — 4S nói về cấu trúc code, không nói về nội dung).
+
+## Bảy từ sẽ gặp hoài
+
+Không cần thuộc trước. Gặp ở đâu khó hiểu thì quay lại đây.
+
+| Từ | Nghĩa đời thường |
+|:---|:---|
+| **agent** | Con AI bạn đang chat. Nó đọc được file trong máy bạn và sửa code |
+| **skill** | Một file hướng dẫn để agent đọc rồi làm theo. "Cài skill" = chép file vào thư mục nó đọc lúc khởi động |
+| **4S** | Bốn luật code: Sạch Việc, Sát Nơi, Suôn Dòng, Số Danh |
+| **cấp full** | Mức kỷ luật mặc định: luật là luật cứng, vi phạm phải sửa hoặc khai báo. Hai cấp còn lại: `lite` (chỉ nhắc, không chặn), `ultra` (phản biện yêu cầu trước khi làm) |
+| **LEXICON.md** | Từ điển của dự án: mỗi từ một nghĩa, viết bằng lời đời thường. Chưa có file này thì 4S không cho agent code |
+| **AGENTS.md** | File luật chung của bạn, agent đọc mỗi lần khởi động. Thêm một dòng vào đây là bật 4S cho mọi task |
+| **`shortcut:`** | Comment để lại khi cố ý vi phạm 4S, kèm điều kiện khi nào phải sửa. Gom hết lại bằng `/4s-debt` |
 
 ## Cài một lần — 4 bước
 
