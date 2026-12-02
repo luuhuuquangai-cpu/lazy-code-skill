@@ -112,7 +112,8 @@ Chưa nhìn thấy đường tới đích: đừng chia thành ticket code vội
 - Chốt xong một câu thì những câu phía sau mới hiện ra rõ. Cứ thế cho tới khi đường sáng.
 - **Làm một câu mỗi phiên.** Ham làm là dấu hiệu đã tới mép bản đồ, đến lúc bắt tay code.
 
-Không cần issue tracker: một file `KE_HOACH.md` với ba mục — Đích, Chưa rõ, Đã chốt — là đủ.
+Không cần issue tracker: một file `KE_HOACH.md` với ba mục — Đích, Chưa rõ, Đã chốt — là đủ. Mẫu
+để chép: [KE_HOACH.template.md](./KE_HOACH.template.md) cùng thư mục, không tự nghĩ ra bố cục khác.
 
 ## 5. Bước 5 hay bị bỏ nhất
 

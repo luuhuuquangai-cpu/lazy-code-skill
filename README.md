@@ -262,3 +262,4 @@ Không cần đọc hết. Mới cài xong thì đọc mục "Dùng hằng ngày
 - Mọi lệnh, bảng skill, bốn luật, ba cấp độ, cách xử lý khi có chuyện: [SKILLS.md](SKILLS.md)
 - Luật code đầy đủ: [.dsh/skills/4s/SKILL.md](.dsh/skills/4s/SKILL.md)
 - Mẫu `LEXICON.md`: [.dsh/skills/4s-lexicon/LEXICON.template.md](.dsh/skills/4s-lexicon/LEXICON.template.md)
+- Mẫu `KE_HOACH.md` (việc lớn quá một phiên): [.dsh/skills/4s-flow/KE_HOACH.template.md](.dsh/skills/4s-flow/KE_HOACH.template.md)

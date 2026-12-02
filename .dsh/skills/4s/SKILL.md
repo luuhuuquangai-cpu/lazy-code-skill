@@ -141,6 +141,9 @@ Vi phạm có chủ ý thì được phép, nhưng phải để lại một comm
 Cú pháp: `shortcut: [mã luật] <giới hạn đang chấp nhận>, <khi nào phải nâng cấp>`. Vi phạm không
 khai báo là bug. Vi phạm có khai báo là quyết định. Xem sổ nợ bằng skill `4s-debt`.
 
+`ponytail:` là tên cũ của cùng cú pháp này: vẫn được quét để không bỏ sót nợ cũ, nhưng không viết
+mới bằng tên đó.
+
 ## 6. Không bao giờ cắt
 
 Validate ở ranh giới tin cậy (input người dùng, API ngoài), xử lý lỗi chống mất dữ liệu, bảo mật,

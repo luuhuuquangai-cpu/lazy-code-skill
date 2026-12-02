@@ -108,10 +108,14 @@ trước mỗi lần merge. Trình tự và ví dụ từng bước: [README.md]
 .dsh/skills/          chín skill, mỗi skill một thư mục
   4s/SKILL.md         bản gốc của bốn luật, giới hạn, nợ, ba cổng
   4s-lexicon/         từ điển + LEXICON.template.md
+  4s-flow/            luồng năm bước + KE_HOACH.template.md
   ...
 README.md             hướng dẫn: vì sao, dành cho ai, cài, dùng hằng ngày
 SKILLS.md             trang này
 ```
+
+Hai file `.template.md` là thứ để **chép vào dự án của bạn**, không phải file của bộ skill:
+`LEXICON.md` và `KE_HOACH.md` chỉ tồn tại trong repo dự án, ở gốc repo đó.
 
 ## Giấy phép
 
