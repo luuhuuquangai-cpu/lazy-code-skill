@@ -6,6 +6,14 @@
 Bộ **9 skill** đóng gói chuẩn **4S** — Sạch Việc, Sát Nơi, Suôn Dòng, Số Danh. Cài một lần, dùng
 mỗi ngày. Trang này viết cho cả người không biết code.
 
+**Dễ dùng đến mức chỉ cần nhớ ba câu** — không phải học cú pháp, không phải nhớ tên skill nào:
+
+```
+Không biết bắt đầu từ đâu     →  /4s-help
+Nó hỏi mà bạn không muốn chọn →  cứ làm theo đề xuất
+Nó chẩn đoán xong, đồng ý     →  sửa đi
+```
+
 ## 30 giây hiểu bộ này
 
 | Câu hỏi | Trả lời |
@@ -13,6 +21,7 @@ mỗi ngày. Trang này viết cho cả người không biết code.
 | **Nó là gì** | Một bộ nội quy để agent tự theo, không phải nhắc lại: viết ít code, code ở đúng một chỗ, log lỗi có tên |
 | **Nó chặn cái gì** | Bốn kiểu hỏng hay gặp nhất của agent — [bảng ở mục Vì sao](#vì-sao-lazy-code-ra-đời) |
 | **Cài mất bao lâu** | 4 bước, khoảng 3 phút: chép một thư mục, thêm một dòng vào `AGENTS.md` |
+| **Phải học gì** | Một lệnh: `/4s-help`. Nó hỏi bạn đang ở đâu rồi chỉ đúng đường |
 | **Dùng thế nào** | Gõ điều bạn muốn bằng lời thường. Còn mơ hồ thì nó hỏi một lượt, bạn gõ `a, b` là nó làm |
 | **Không dành cho** | Dự án làm một lần rồi bỏ, hoặc việc không phải code — lý do ở mục [Dành cho ai](#dành-cho-ai) |
 
@@ -22,6 +31,23 @@ Còn lại trang này: vì sao có bộ này, dành cho ai, cài thế nào, m�
 
 *Ảnh thật: chạy `/4s-check` trên một project Node.js 6 file không có `LEXICON.md`. Bảy phát hiện, mỗi
 cái kèm file:dòng, cách sửa, và lý do phải sửa — đúng định dạng báo cáo của bộ skill.*
+
+## Dễ dùng ở chỗ nào
+
+Bảng này trả lời đúng những lo lắng hay gặp nhất của người mới:
+
+| Điều bạn tưởng phải làm | Thực tế |
+|:---|:---|
+| Học thuộc 9 skill | Nhớ một lệnh: `/4s-help`. Nó hỏi bạn đang ở đâu rồi chỉ đúng đường |
+| Nhớ cú pháp, viết đúng định dạng | Gõ như nói với đồng nghiệp: "thêm chức năng đổi mật khẩu" |
+| Nghĩ câu trả lời cho từng câu nó hỏi | Mỗi câu kèm sẵn đề xuất. Không muốn chọn thì gõ `cứ làm theo đề xuất` |
+| Cấu hình, sửa file config | Không. Cài là chép một thư mục, thêm một dòng vào `AGENTS.md` |
+| Canh nó đừng sửa bừa | Không cần. Nó không tự sửa khi bạn chưa duyệt |
+| Biết code mới dùng được | Không cần. `LEXICON.md` viết bằng lời đời thường, khách hàng đọc được |
+| Đọc hết tài liệu trước đã | Không. Đọc mục "Cài một lần" rồi gõ việc bạn muốn làm |
+
+Việc nhỏ — sửa một chữ, đổi một màu — thì nó làm luôn, không hỏi câu nào. Việc lớn thì nó hỏi dồn
+một lượt rồi làm, để khỏi phải sửa lại code vừa viết.
 
 ## Vì sao Lazy Code ra đời
 
@@ -72,6 +98,9 @@ Không cần thuộc trước. Gặp ở đâu khó hiểu thì quay lại đây
 
 ## Cài một lần — 4 bước
 
+Không cần biết code, không cần cài thêm phần mềm gì. Chép một thư mục, thêm một dòng, khoảng 3 phút
+là xong — và chỉ làm một lần cho mỗi máy.
+
 ### Bước 1. Tải bộ skill về máy
 
 ```powershell
@@ -119,12 +148,15 @@ Chỉ muốn bật cho một dự án: thêm dòng đó vào `AGENTS.md` ở g�
 
 ### Bước 4. Kiểm đã ăn chưa
 
-Mở agent, gõ `/4s-help` rồi Enter. Ra thẻ tra cứu (bảng cấp độ, bảng skill, bảng mã luật) là **cài
-xong**. Không ra: đóng agent rồi mở lại — skill chỉ được đọc lúc khởi động — hoặc làm lại Bước 2.
+Mở agent, gõ `/4s-help` rồi Enter. Nó hỏi bạn đang ở đâu (mới bắt đầu / đã có dự án / chỉ cần tra
+lệnh) — thấy câu hỏi đó là **cài xong**. Không ra: đóng agent rồi mở lại — skill chỉ được đọc lúc khởi
+động — hoặc làm lại Bước 2.
 
 ## Dùng hằng ngày
 
-Từ đây bạn chỉ làm một việc: **gõ điều mình muốn vào ô chat, bằng lời thường.** Bảy tình huống dưới đây theo đúng thứ tự lần đầu dùng.
+Từ đây bạn chỉ làm một việc: **gõ điều mình muốn vào ô chat, bằng lời thường.** Không có lệnh nào
+phải thuộc, không có định dạng nào phải đúng. Bảy tình huống dưới đây theo đúng thứ tự lần đầu dùng —
+đọc lướt một lần là đủ, cần thì quay lại tra.
 
 ### 1. Ngày đầu trong dự án: tạo từ điển
 
@@ -224,6 +256,8 @@ Nó báo cáo thay đổi, đánh số từng phát hiện: đây là gì, vấn
 sao. Dòng cuối là kết luận `merge được` hoặc `sửa 1 và 3 trước` — muốn nó sửa thì gõ `sửa 1 và 3`.
 
 ## Đọc tiếp
+
+Không cần đọc hết. Mới cài xong thì đọc mục "Dùng hằng ngày" ở trên là đủ dùng.
 
 - Mọi lệnh, bảng skill, bốn luật, ba cấp độ, cách xử lý khi có chuyện: [SKILLS.md](SKILLS.md)
 - Luật code đầy đủ: [.dsh/skills/4s/SKILL.md](.dsh/skills/4s/SKILL.md)

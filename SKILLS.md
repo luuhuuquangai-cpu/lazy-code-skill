@@ -43,7 +43,7 @@ Cấp giữ nguyên tới khi đổi hoặc hết session. Ba cổng `LEX`, `ASK
 | `4s-check` | báo cáo một lần | Kiểm cả repo, phép kiểm `C1`–`C8` |
 | `4s-debt` | báo cáo một lần | Sổ nợ: gom các comment `shortcut:` |
 | `4s-ui-debug` | quy trình | Bug UI: trình duyệt thật trước, code sau |
-| `4s-help` | thẻ tra cứu | Cấp độ, lệnh, mã luật |
+| `4s-help` | thẻ dẫn đường | Hỏi bạn đang ở đâu rồi chỉ đúng nhánh: mới bắt đầu / đã có dự án / chỉ cần tra |
 
 Mỗi skill nằm ở `.dsh/skills/<tên>/SKILL.md`. Mỗi file làm một việc và không quá 200 dòng. Sửa một
 luật thì mở đúng file gốc của luật đó; các file khác chỉ trỏ về, không chép lại.
@@ -52,7 +52,7 @@ luật thì mở đúng file gốc của luật đó; các file khác chỉ tr�
 
 | Bạn muốn | Gõ | Nó có sửa code? |
 |:---|:---|:---|
-| Xem lại toàn bộ lệnh | `/4s-help` | không |
+| Không biết bắt đầu từ đâu | `/4s-help` | không |
 | Tạo, sửa từ điển dự án | `/4s-lexicon` | không (chỉ `LEXICON.md`) |
 | Chốt nghĩa một từ đang hiểu hai kiểu | `/4s-interview` | không (trừ bản nháp ở nhánh riêng) |
 | Kiểm cả repo đang lệch chuẩn ở đâu | `/4s-check` | không |
