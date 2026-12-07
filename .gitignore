@@ -13,3 +13,6 @@ desktop.ini
 *.log
 auth.out
 auth.err
+
+# Bản sao lưu chụp tay trước khi sửa skill toàn máy
+backup-global-skills-*.zip
