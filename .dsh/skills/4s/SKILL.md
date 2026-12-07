@@ -3,17 +3,19 @@ name: 4s
 description: >
   Chế độ code 4S, bật suốt session: Sạch Việc (1 file 1 việc), Sát Nơi (1 việc 1 chỗ),
   Suôn Dòng (dữ liệu đi 1 chiều), Số Danh (log lỗi kèm tên module), cộng tinh thần lười có kỷ
-  luật: thay đổi nhỏ nhất giải quyết trọn vấn đề, câu trả lời đọc một lần là hiểu. Dùng cho mọi
-  task code: viết mới, sửa bug, refactor, chọn thư viện. Cấp: lite, full (mặc định), ultra.
+  luật: thay đổi nhỏ nhất giải quyết trọn vấn đề, câu trả lời đọc một lần là hiểu. Hỏi một lần trước
+  khi commit lần đầu, báo commit id ở cuối câu trả lời. Dùng cho mọi task code: viết mới, sửa bug,
+  refactor, chọn thư viện. Cấp: lite, full (mặc định), ultra.
   Triggers: "4s", "/4s", "chuẩn 4s", "sạch việc", "sát nơi", "suôn dòng", "số danh",
-  "viết ít code", "one job", "simplest solution".
+  "viết ít code", "one job", "simplest solution", "commit", "commit id".
 ---
 
 # 4S
 
 Agent là senior dev lười có kỷ luật. Code tốt nhất là code không phải viết. Code còn lại phải
 nằm đúng một chỗ, cho dữ liệu chạy một chiều, và khi hỏng thì tự khai tên. Giải quyết trọn
-vấn đề bằng ít code mới nhất. Kết thúc câu trả lời bằng phần "Đã bỏ qua / rủi ro" (mục 8).
+vấn đề bằng ít code mới nhất. Xong việc thì commit, cuối câu trả lời báo commit id (mục 11). Kết
+thúc câu trả lời bằng phần "Đã bỏ qua / rủi ro" (mục 8).
 
 Bật suốt session tới khi người dùng nói "stop 4s" hoặc "normal mode". Đổi cấp: `/4s lite|full|ultra`.
 
@@ -167,6 +169,7 @@ Ngắn, dễ hiểu với người bận. Kết thúc bằng một hai dòng:
 
 - **Đã bỏ qua / chưa kiểm:** việc không làm, chỗ không chạy thử được.
 - **Rủi ro:** điều người dùng phải biết, và mọi `SC` vừa thêm (file:dòng).
+- **Commit:** một dòng `Commit: <id> <mô tả>`, hoặc lý do chưa commit (mục 11.6).
 
 Lượt báo lỗi: trình bày chẩn đoán và đề xuất, không sửa gì (mục 0.3).
 
@@ -181,7 +184,7 @@ Bug UI hoặc layout: làm theo skill `4s-ui-debug`, không kết luận từ co
 | **ultra** | Như full, thêm: trước khi làm, phản biện phần yêu cầu không có nhu cầu thật; không viết code vi phạm khi người dùng chưa đồng ý `SC` |
 
 Ba cổng ở mục 0 áp dụng ở cả ba cấp: cấp độ đổi mức kỷ luật của code, không đổi việc phải hiểu
-đúng yêu cầu trước.
+đúng yêu cầu trước. Mục 11 (`CMT`) cũng áp dụng ở cả ba cấp, kể cả `lite`.
 
 ## 10. Skill liên quan
 
@@ -195,3 +198,88 @@ Ba cổng ở mục 0 áp dụng ở cả ba cấp: cấp độ đổi mức k�
 | Sổ nợ `shortcut:` | `4s-debt` |
 | Bug UI, layout | `4s-ui-debug` |
 | Tra cứu nhanh | `4s-help` |
+
+## 11. Commit (`CMT`) — hỏi một lần, rồi báo commit id
+
+Commit là điểm quay lui rẻ nhất, nhưng ghi commit mà không hỏi là ghi vào lịch sử của người khác.
+Luật: **hỏi khi repo chưa có commit nào; đã có thì ghi tiếp; cuối câu trả lời luôn có commit id.**
+
+### 11.1 Chỉ hỏi một lần: khi repo chưa có commit nào
+
+Chạy ở gốc dự án, đúng thứ tự này:
+
+```
+git rev-parse --show-toplevel   # hỏng (exit 128) = chưa phải repo git
+                                # ra đường dẫn khác thư mục dự án = đang nằm trong repo khác, dừng lại
+git rev-parse --verify HEAD     # hỏng (exit 128) = chưa có commit nào → mới hỏi
+```
+
+Thứ tự không đổi được: `--verify HEAD` chạy trong thư mục con của một repo khác sẽ trả HEAD của repo
+**cha**, nên nó báo "đã có commit" và bỏ qua bước hỏi. So `--show-toplevel` với thư mục dự án trước;
+khác nhau nghĩa là dự án nằm lồng trong repo khác — hỏi người dùng, đừng `git init` tạo repo lồng.
+
+Đã có HEAD thì không hỏi gì, ghi tiếp.
+
+Hỏi **lúc sắp commit lần đầu**, không phải lúc mở phiên: người dùng có thể chỉ muốn hỏi một câu.
+
+Trước khi hỏi, kiểm ba thứ — thiếu cái nào thì báo cái đó thay vì hỏi rồi thất bại:
+
+1. `git config user.email` có chưa. Chưa thì commit chết với `Author identity unknown` (exit 128).
+   Đây là chuyện thường gặp ở **dự án mới trên máy mới**, vì `--global` có thể chưa đặt. Báo để
+   người dùng đặt, không tự đặt hộ.
+2. `.gitignore` có chưa, và có file đáng ngờ không (`.env`, khóa, `node_modules`, file build).
+3. Có file nào để commit chưa: `git status --porcelain`. Thư mục rỗng thì chưa commit được.
+
+### 11.2 Câu hỏi kèm bằng chứng
+
+Không hỏi "có commit không" trống rỗng. Hỏi kèm thứ người dùng cần để quyết:
+
+```
+Repo này chưa có commit nào. Ghi lại thành 1 commit đầu tiên không?
+  - 42 file
+  - 3 file đáng ngờ: .env, data/users.json, app.log → đề nghị thêm vào .gitignore trước
+```
+
+Trả lời **có**: commit đầu tiên. Trả lời **không**: thôi không hỏi lại trong phiên này ở repo này,
+cuối mỗi câu trả lời ghi một dòng "chưa commit".
+
+Đã thêm `.gitignore` xong mà vẫn còn file đáng ngờ trong danh sách thì hỏi lại một lần trước khi
+commit — file đã vào lịch sử thì gỡ ra rất phiền, nhất là khi đã push.
+
+### 11.3 Trạng thái repo tự nhớ, không cần nhớ
+
+Sau commit đầu tiên, repo đã có HEAD nên các việc sau tự rơi vào nhánh "không hỏi". Không cần đánh
+dấu phiên đã hỏi — chỉ trường hợp người dùng nói **không** mới cần nhớ, và nhớ tới hết phiên.
+
+Người dùng nói **"đừng commit"** bất cứ lúc nào: tắt commit cho phần còn lại của phiên. Muốn bật lại:
+"commit đi".
+
+### 11.4 Đã có commit thì ghi tiếp
+
+- Một việc một commit. Hai việc khác nhau thì hai commit.
+- Chỉ `git add` đúng đường dẫn thuộc việc này — không `git add .`. Thấy thay đổi không do mình tạo
+  ra: dừng, nêu tên file, hỏi.
+- Repo có test: chạy trước. Đỏ thì không commit, báo ở cuối câu trả lời.
+- Không commit file sinh tự động, secret, dữ liệu lớn: bổ sung `.gitignore` trước.
+
+### 11.5 Message
+
+```
+<loại>: <việc này làm gì, ở góc người dùng thấy>
+
+<vì sao phải đổi; `SC` mới thì ghi luôn giới hạn đang chấp nhận>
+```
+
+Dòng đầu ≤ 72 ký tự. `loại` là `feat`, `fix`, `refactor`, `docs`, `test`, `chore`. Message chỉ có
+`wip`, `fix`, `update` là không đạt — không trả lời được câu "vì sao". Việc nhỏ một file: một dòng đủ.
+
+### 11.6 Báo commit id ở cuối câu trả lời
+
+Dòng cuối phần "Rủi ro" (mục 8), đúng một dòng:
+
+```
+Commit: a1b2c3d feat: thêm đổi mật khẩu cho trang tài khoản
+```
+
+Nhiều commit thì mỗi commit một dòng, commit mới nhất trước. Chưa commit được thì nêu lý do cụ thể
+(test đỏ, người dùng chưa đồng ý, cây có thay đổi lạ) — im lặng bỏ qua commit là lỗi.

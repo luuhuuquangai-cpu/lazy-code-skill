@@ -30,6 +30,7 @@ không in cả ba nhánh, không đoán.
 | hằng ngày | nói việc muốn làm bằng lời thường | agent hỏi dồn một lượt; gõ `cứ làm theo đề xuất` là nó làm |
 | khi chưa rõ ý | `/4s-interview` | hỏi bạn cho ra chuyện trước khi viết code |
 | trước khi commit | `/4s-review` | soát thay đổi |
+| xong việc | không cần gõ gì | nó tự commit, cuối câu trả lời có dòng `Commit: <id> ...` |
 | khi thấy lạc | `/4s-flow` | biết đang ở bước nào, nên hỏi hay nên làm |
 
 Chưa cài bộ skill: bốn bước cài ở `README.md`, mục "Cài một lần".
@@ -42,6 +43,9 @@ Chưa cài bộ skill: bốn bước cài ở `README.md`, mục "Cài một l�
 | tiếp theo | nói `sửa 2 và 5` | agent sửa đúng những mục bạn chọn |
 | trước mỗi merge | `/4s-review` | soát riêng phần vừa đổi |
 | thỉnh thoảng | `/4s-debt` | xem còn nợ `shortcut:` gì |
+
+Repo đã có commit: nó ghi tiếp sau mỗi việc, không hỏi. Repo chưa từng có commit: lần đầu nó hỏi một
+câu kèm số file — trả lời một lần là xong, từ đó tự làm.
 
 `/4s-check` không sửa code: nó báo cáo rồi dừng, sửa là lượt sau.
 

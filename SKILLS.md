@@ -36,11 +36,26 @@ Controller → Infrastructure (DB, API ngoài, cache) → Entity
 
 Cấp giữ nguyên tới khi đổi hoặc hết session. Ba cổng `LEX`, `ASK`, `FIX` áp dụng ở cả ba cấp.
 
+## Commit
+
+> Bản sao gọn của `4s` mục 11. Sửa ở đó, không sửa ở đây.
+
+Xong việc là commit, ở cả ba cấp. Cuối mỗi câu trả lời có một dòng `Commit: <id> <mô tả>`.
+
+| Trạng thái repo | Làm gì |
+|:---|:---|
+| Chưa có commit nào | Hỏi một lần, kèm số file và file đáng ngờ. Kiểm `git config user.email` trước khi hỏi |
+| Đã có commit | Ghi tiếp, không hỏi lại |
+| Người dùng nói "đừng commit" | Thôi commit tới hết phiên |
+
+Một việc một commit. Chỉ `git add` đúng file của việc này — thấy thay đổi lạ trong cây làm việc thì
+dừng và hỏi. Repo có test: đỏ thì không commit.
+
 ## Chín skill
 
 | Skill | Loại | Việc |
 |:---|:---|:---|
-| `4s` | chế độ, bật suốt session | Luật viết code. Cấp `lite`, `full` (mặc định), `ultra` |
+| `4s` | chế độ, bật suốt session | Luật viết code + luật commit. Cấp `lite`, `full` (mặc định), `ultra` |
 | `4s-flow` | luồng hệ thống | Năm bước, hỏi dồn một chỗ, kỷ luật context, khi nào xoá context |
 | `4s-interview` | quy trình trước khi sửa | Hỏi cho ra chuyện: vòng, cây quyết định, chốt nghĩa vào `LEXICON.md` |
 | `4s-lexicon` | sửa `LEXICON.md` | Tạo và bảo trì từ điển dự án |
@@ -66,6 +81,7 @@ Không có bảng này thì các mã dưới đây không tra được ở đâu
 | `GATE` | hỏi dồn một chỗ: mọi câu hỏi thuộc bước 1 | `4s-flow` mục 2 |
 | `CTX` | kỷ luật context: vùng còn sáng ~150k token, năm lựa chọn ở ranh giới bước | `4s-flow` mục 3 |
 | `SC` | vi phạm có khai báo bằng comment `shortcut:` | `4s` mục 5 |
+| `CMT` | commit: hỏi một lần khi repo chưa có commit, đã có thì ghi tiếp, cuối câu trả lời báo commit id | `4s` mục 11 |
 | `C1`–`C8` | tám phép kiểm của `/4s-check` | `4s-check` mục 2 |
 | `M1`–`M3` | ba phép kiểm bản đồ việc trong `LEXICON.md` | `4s-lexicon` mục 10 |
 
@@ -81,6 +97,8 @@ Không có bảng này thì các mã dưới đây không tra được ở đâu
 | Xem còn nợ tạm gì | `/4s-debt` | không |
 | Bug giao diện | `/4s-ui-debug` | chỉ sau khi bạn duyệt |
 | Không biết đang ở bước nào | `/4s-flow` | không |
+| Repo chưa từng có commit | nói `commit đi` | có, tạo commit đầu tiên |
+| Không muốn nó commit nữa | nói `đừng commit` | không |
 | Muốn nhẹ tay | `/4s lite` | — |
 | Muốn gắt nhất | `/4s ultra` | — |
 | Tắt 4S trong phiên này | nói `stop 4s` | — |
@@ -93,6 +111,7 @@ Không có bảng này thì các mã dưới đây không tra được ở đâu
 | Nó cứ đòi tạo `LEXICON.md` | Đúng luật. Chạy `/4s-lexicon` một lần, sau đó nó thôi nhắc |
 | Nó báo lỗi mà không sửa | Đúng luật. Gõ `sửa đi` để duyệt |
 | Nó sửa sai hướng | Gõ `dừng, mình muốn ...` rồi nói lại. Đừng để nó sửa tiếp trên nền cái sai |
+| Nó commit mà mình không muốn | Gõ `đừng commit` — nó thôi tới hết phiên, mỗi lượt chỉ báo "chưa commit" |
 | Trả lời lan man, quên việc cũ | Phiên đã dài. Gõ `/4s-flow` để nó nói nên làm gì tiếp, thường là mở phiên mới |
 | Gõ `/4s-help` không ra gì | Skill chỉ đọc lúc khởi động: đóng agent, mở lại. Vẫn không ra thì cài lại Bước 2 ở README |
 | Muốn bỏ hẳn 4S | Nói `stop 4s`. Bật lại: `/4s` |

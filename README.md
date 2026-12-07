@@ -20,6 +20,7 @@ Nó chẩn đoán xong, đồng ý     →  sửa đi
 |:---|:---|
 | **Nó là gì** | Một bộ nội quy để agent tự theo, không phải nhắc lại: viết ít code, code ở đúng một chỗ, log lỗi có tên |
 | **Nó chặn cái gì** | Bốn kiểu hỏng hay gặp nhất của agent — [bảng ở mục Vì sao](#vì-sao-lazy-code-ra-đời) |
+| **Nó tự commit không** | Có, và cuối mỗi câu trả lời báo commit id. Repo chưa từng có commit thì nó hỏi một câu trước |
 | **Cài mất bao lâu** | 4 bước, khoảng 3 phút: chép một thư mục, thêm một dòng vào `AGENTS.md` |
 | **Phải học gì** | Một lệnh: `/4s-help`. Nó hỏi bạn đang ở đâu rồi chỉ đúng đường |
 | **Dùng thế nào** | Gõ điều bạn muốn bằng lời thường. Còn mơ hồ thì nó hỏi một lượt, bạn gõ `a, b` là nó làm |
@@ -82,7 +83,7 @@ Ba câu tóm cả bộ:
 **Không dành cho:** dự án làm một lần rồi bỏ (không cần từ điển, không cần nợ có khai báo), và việc
 không phải code (viết văn, dịch, tóm tắt — 4S nói về cấu trúc code, không nói về nội dung).
 
-## Bảy từ sẽ gặp hoài
+## Tám từ sẽ gặp hoài
 
 Không cần thuộc trước. Gặp ở đâu khó hiểu thì quay lại đây.
 
@@ -95,6 +96,7 @@ Không cần thuộc trước. Gặp ở đâu khó hiểu thì quay lại đây
 | **LEXICON.md** | Từ điển của dự án: mỗi từ một nghĩa, viết bằng lời đời thường. Chưa có file này thì 4S không cho agent code |
 | **AGENTS.md** | File luật chung của bạn, agent đọc mỗi lần khởi động. Thêm một dòng vào đây là bật 4S cho mọi task |
 | **`shortcut:`** | Comment để lại khi cố ý vi phạm 4S, kèm điều kiện khi nào phải sửa. Gom hết lại bằng `/4s-debt` |
+| **commit id** | Mã ngắn của một lần ghi lại thay đổi, ví dụ `a1b2c3d`. 4S tự tạo và báo ở cuối mỗi câu trả lời — muốn xem chi tiết thì gõ `git show a1b2c3d` |
 
 ## Cài một lần — 4 bước
 
@@ -246,7 +248,7 @@ Mình chưa sửa gì. Đây là chẩn đoán:
 Nó **mở trình duyệt thật**, xem trang đã hiện ra, đọc lỗi console, xem style thực tế, chụp ảnh — rồi
 mới nói nguyên nhân kèm bằng chứng (dòng lỗi, tên rule CSS). Vẫn chờ bạn duyệt như mục 5.
 
-### 7. Trước khi commit hoặc merge
+### 7. Trước khi merge
 
 ```
 /4s-review
@@ -254,6 +256,26 @@ mới nói nguyên nhân kèm bằng chứng (dòng lỗi, tên rule CSS). Vẫn
 
 Nó báo cáo thay đổi, đánh số từng phát hiện: đây là gì, vấn đề gì, sửa thế nào, bỏ qua thì sau này ra
 sao. Dòng cuối là kết luận `merge được` hoặc `sửa 1 và 3 trước` — muốn nó sửa thì gõ `sửa 1 và 3`.
+
+### 8. Commit: nó tự làm, bạn chỉ đọc mã
+
+Xong mỗi việc nó commit và báo ở dòng cuối:
+
+```
+Commit: a1b2c3d feat: thêm đổi mật khẩu cho trang tài khoản
+```
+
+Mã đó dùng được ngay: `git show a1b2c3d` để xem nó đổi cái gì, `git revert a1b2c3d` để hoàn tác.
+
+Ba chuyện nên biết:
+
+- **Repo chưa từng có commit** thì lần đầu nó hỏi một câu, kèm số file và file đáng ngờ như `.env`.
+  Trả lời `có` một lần là xong, từ đó về sau nó không hỏi nữa.
+- **Repo đã có commit** thì nó ghi tiếp, không hỏi.
+- **Không muốn nó commit** thì gõ `đừng commit`. Nó thôi tới hết phiên.
+
+Thấy file lạ trong thư mục mà bạn tự sửa tay, nó **dừng lại hỏi** thay vì gộp file đó vào commit của
+nó — việc của bạn vẫn là việc của bạn.
 
 ## Đọc tiếp
 

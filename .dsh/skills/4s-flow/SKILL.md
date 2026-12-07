@@ -20,8 +20,8 @@ nên hỏi hay nên làm — và đó là thứ thiếu nhất khi làm với ag
 
 ```
 1. HỎI      → 2. CHỐT     → 3. LÀM       → 4. KIỂM     → 5. GHI LẠI
-   4s-interview  4s-lexicon    code           4s-review     4s-lexicon
-   (dồn hết câu hỏi) (ghi từ điển) (viết)      (soát diff)    (bài học)
+   4s-interview  4s-lexicon    code           4s-review     4s-lexicon + commit
+   (dồn hết câu hỏi) (ghi từ điển) (viết)      (soát diff)    (bài học, commit id)
 ```
 
 | Bước | Làm gì | Xong khi nào | Không được sang bước sau nếu |
@@ -30,7 +30,7 @@ nên hỏi hay nên làm — và đó là thứ thiếu nhất khi làm với ag
 | **2. CHỐT** | ghi nghĩa vào `LEXICON.md` mục 2 + mục 6 | từ điển đã có dòng cho mọi từ mới | từ mới chưa có trong từ điển |
 | **3. LÀM** | viết code theo bốn luật, diff nhỏ nhất | code chạy, test nhỏ xanh | còn chỗ phải đoán |
 | **4. KIỂM** | `4s-review` trên diff | không còn phát hiện chưa xử lý | còn `S1`–`S4` vi phạm chưa sửa/khai |
-| **5. GHI LẠI** | cập nhật từ điển nếu bước 4 lộ ra nghĩa sai | từ điển khớp code | từ điển lệch code |
+| **5. GHI LẠI** | cập nhật từ điển nếu bước 4 lộ ra nghĩa sai, rồi commit và báo commit id (`4s` mục 11) | từ điển khớp code, có dòng `Commit:` | từ điển lệch code, hoặc việc xong mà chưa commit |
 
 ### Việc nhỏ — định nghĩa kiểm được, không phán đoán
 
@@ -52,7 +52,8 @@ tuyên bố không có điểm mơ hồ".
 Đây là **bản gốc duy nhất** của luật hỏi dồn, và là chỗ dễ vi phạm nhất. `4s-interview` mục 1
 trỏ về đây, không chép lại:
 
-- **Mọi câu hỏi thuộc bước 1.** Vào bước 3 thì không hỏi nữa.
+- **Mọi câu hỏi thuộc bước 1.** Vào bước 3 thì không hỏi nữa. Câu hỏi "repo chưa có commit, ghi lại
+  không?" (`4s` mục 11.2) cũng là câu hỏi bước 1: hỏi một lượt với các câu khác nếu đã biết sẽ commit.
 - Đang làm mà thấy cần hỏi → **dừng, quay lại bước 1**, hỏi cho hết, rồi làm lại từ chỗ dừng.
   Không vừa code vừa hỏi: mỗi câu đến muộn là một lần sửa lại code vừa viết.
 - **Ngoại lệ duy nhất:** phát hiện điều mới **làm đổi hẳn yêu cầu** (không phải làm rõ thêm). Khi
@@ -128,6 +129,7 @@ Sửa cái **môi trường**, không sửa lại code lần nữa. Lần sau l�
 ## 6. Ranh giới
 
 - Skill này **không sửa code, không sửa từ điển**. Nó chỉ nói đang ở bước nào và được làm gì.
+  Việc commit cũng vậy: skill này chỉ đặt nó vào bước 5, luật commit nằm ở `4s` mục 11.
 - Việc nhỏ: theo đúng bốn điều kiện ở mục 1. Quy trình phục vụ việc, không phải ngược lại.
 - Bước 1 dùng `4s-interview`, bước 2 và 5 dùng `4s-lexicon`, bước 4 dùng `4s-review`. Skill này
   không lặp lại nội dung của chúng.

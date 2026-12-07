@@ -17,6 +17,8 @@ Muốn kiểm cả repo thì dùng `4s-check`.
 - Review đúng thứ người dùng chỉ: thay đổi chưa commit, staged, một nhánh, một PR, hoặc file.
   Không chỉ gì: thay đổi chưa commit; không có thì commit cuối.
   `git diff`, `git diff --staged`, `git diff HEAD~1`, `git diff main...HEAD`.
+- 4S tự commit sau mỗi việc (`4s` mục 11), nên khi người dùng không chỉ gì mà cây làm việc sạch thì
+  mặc định review commit vừa rồi bằng `git show HEAD`.
 - Đọc diff, rồi đọc cả file chứa nó: diff không cho biết file đang làm mấy việc. Đọc caller của
   mọi hàm bị đổi, hàm nó gọi, test, và `LEXICON.md`.
 - Đổi chữ ký, giá trị trả về hay hành vi thì grep mọi caller. Thay đổi có thể làm hỏng code nó
