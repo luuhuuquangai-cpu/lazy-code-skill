@@ -34,7 +34,7 @@ Controller → Infrastructure (DB, API ngoài, cache) → Entity
 | **full** | `/4s` | Mặc định. Luật là luật cứng: vi phạm phải sửa hoặc khai `shortcut:` |
 | **ultra** | `/4s ultra` | Như full, thêm phản biện yêu cầu trước khi làm, không tự khai `shortcut:` khi chưa được đồng ý |
 
-Cấp giữ nguyên tới khi đổi hoặc hết session. Ba cổng `LEX`, `ASK`, `FIX` áp dụng ở cả ba cấp.
+Cấp giữ nguyên tới khi đổi hoặc hết session. Bốn cổng `LEX`, `ASK`, `FIX`, `RUN` áp dụng ở cả ba cấp.
 
 ## Commit
 
@@ -77,6 +77,7 @@ Không có bảng này thì các mã dưới đây không tra được ở đâu
 | `LEX` | cổng từ điển: đọc `LEXICON.md` trước mọi task code | `4s` mục 0.1 |
 | `ASK` | cổng hỏi lại: `ASK-1` nghĩa từ, `ASK-2` ranh giới hành vi, `ASK-3` phạm vi nơi sửa | `4s` mục 0.2, `4s-interview` mục 2 |
 | `FIX` | cổng báo lỗi: chẩn đoán + đề xuất, chờ duyệt rồi mới sửa | `4s` mục 0.3 |
+| `RUN` | cổng lệnh có ghi: kể tên file nó chạm, có đường lui, không dùng lệnh ghi để trả lời câu hỏi | `4s` mục 0.4 |
 | `FLOW` | luồng năm bước: HỎI → CHỐT → LÀM → KIỂM → GHI LẠI | `4s-flow` mục 1 |
 | `GATE` | hỏi dồn một chỗ: mọi câu hỏi thuộc bước 1 | `4s-flow` mục 2 |
 | `CTX` | kỷ luật context: vùng còn sáng ~150k token, năm lựa chọn ở ranh giới bước | `4s-flow` mục 3 |
@@ -125,7 +126,7 @@ trước mỗi lần merge. Trình tự và ví dụ từng bước: [README.md]
 
 ```
 .dsh/skills/          chín skill, mỗi skill một thư mục
-  4s/SKILL.md         bản gốc của bốn luật, giới hạn, nợ, ba cổng
+  4s/SKILL.md         bản gốc của bốn luật, giới hạn, nợ, bốn cổng
   4s-lexicon/         từ điển + LEXICON.template.md
   4s-flow/            luồng năm bước + KE_HOACH.template.md
   ...
