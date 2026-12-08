@@ -34,7 +34,41 @@ sev.cmd doctor --tier 1
 
 Tier 1 cần: SkillSpector (tự tải wheel đã xác minh checksum, chạy qua `uv tool run`),
 Gitleaks (winget), và Python 3.12–3.13 cho uv (tự tải).
-Tier 2 cần embedding + chat key; Tier 3 cần provider và Docker — máy này chưa có Docker.
+
+## Tier 2
+
+Cần gói `tier2` và một key NVIDIA Build. Key **không** ghi vào file nào trong repo;
+đặt qua biến môi trường trong shell đang chạy:
+
+```bat
+set NVIDIA_API_KEY=nvapi-...
+set SKILL_EVAL_LLM_PROVIDER=nv_build
+set SKILL_EVAL_EMBEDDING_PROVIDER=nv_build
+set SKILL_EVAL_EMBEDDING_MODEL=nvidia/nemotron-3.5-embed-1b
+```
+
+Dòng `EMBEDDING_MODEL` bắt buộc: model mặc định của bản 1.2.1 đã bị khai tử endpoint.
+
+Kiểm trước khi chạy (gọi thật, không chỉ đọc cấu hình):
+
+```bat
+sev.cmd doctor --tier 2 --verify-models
+```
+
+```bat
+REM chồng lấn giữa các skill — chỉ cần embedding
+sev.cmd similarity-check .dsh\skills --type skill -o "%USERPROFILE%\tier2-4s"
+
+REM lặp bên trong một skill — cần thêm chat
+sev.cmd context-optimization-check .dsh\skills\4s -o "%USERPROFILE%\tier2-one"
+```
+
+`--type skill` bắt buộc với thư mục tên không chuẩn như `.dsh\skills`.
+Ngưỡng mặc định: inter-skill 0.75, intra-skill 0.80. Hạ bằng `--threshold`.
+Muốn xem toàn bộ điểm cặp, chạy `--threshold 0.0`; kết quả xuống mức `info`/`low`,
+exit vẫn 0.
+
+Tier 3 cần provider và Docker — máy này chưa có Docker.
 
 ## Đã kiểm
 
