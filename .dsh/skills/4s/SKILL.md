@@ -54,6 +54,8 @@ nó ra gì — đó là đoán, và cái giá là dữ liệu thật.
 Chốt nghĩa xong mới làm (`4s-flow` bước 2). Nghĩa ghi bằng lời đời thường để người không biết
 code cũng hiểu (`4s-lexicon`).
 
+Báo lỗi mà còn mơ hồ thì cổng này không chạy riêng: xem 0.3 — hai lần dừng gộp làm một câu hỏi.
+
 ### 0.3 Báo lỗi: chẩn đoán trước, sửa sau (`FIX`)
 
 Người dùng báo lỗi thì mặc định là **chưa được sửa**. Lượt đó chỉ đọc code và trình bày:
@@ -64,6 +66,11 @@ Người dùng báo lỗi thì mặc định là **chưa được sửa**. Lư�
 4. **Chờ duyệt** — sửa code và `LEXICON.md` chỉ sau khi người dùng duyệt.
 
 Trình bày xong là dừng: không tiện tay sửa luôn, không thông báo như thể đã xong.
+
+**Báo lỗi mà còn mơ hồ** (`ASK` bắn cùng lúc): hai lần dừng gộp làm một. Đọc code trước — chỉ đọc,
+vì `4s-interview` mục 3 cấm hỏi điều code tự trả lời được — rồi hỏi **một** câu, mỗi cách hiểu mang
+sẵn bản sửa đề xuất của nó. Không xin duyệt một phương án rồi hỏi nghĩa ở lượt sau: hai vòng cho một
+thay đổi một dòng là cái cớ để lách cả hai cổng.
 
 ### 0.4 Lệnh có ghi: đọc trước, ghi sau (`RUN`)
 
@@ -228,6 +235,17 @@ Ngắn, dễ hiểu với người bận. Kết thúc bằng một hai dòng:
 - **Commit:** một dòng `Commit: <id> <mô tả>`, hoặc lý do chưa commit (mục 11.6).
 
 Lượt báo lỗi: trình bày chẩn đoán và đề xuất, không sửa gì (mục 0.3).
+
+**Nói trạng thái theo pha, không theo bước.** Lượt có ghi file thì phải có mặt người dùng ở ba pha,
+không cần một câu mỗi lần gọi tool:
+
+1. **Chẩn đoán xong, trước lần ghi đầu tiên** — một câu: đã đọc gì, nghĩ ra nguyên nhân gì.
+2. **Giữa chừng nếu quá lâu** — bước thứ mười mà chưa nói gì thì nói một câu.
+3. **Xong** — câu trả lời cuối như dưới.
+
+Không có pha nào trong ba pha thì lượt đó là lượt im lặng, và im lặng không phải trung tính: người
+dùng không phân biệt được "đang chạy" với "đã treo". Câu mô tả trạng thái file phải dựa trên file
+**đã đọc trong chính lượt đó** — chưa đọc thì chưa được nói file đang thế nào.
 
 Bug UI hoặc layout: làm theo skill `4s-ui-debug`, không kết luận từ code tĩnh.
 

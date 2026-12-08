@@ -141,7 +141,8 @@ Chỉ một dòng trong từ điển chặn được bug đó.
 - **Ai được sửa gì:** agent tự thêm **Ví dụ**, **KHÔNG phải**, **Nơi ở** để làm rõ nghĩa đã có.
   Đổi **Nghĩa** hoặc đảo quyết định cũ thì phải hỏi người chốt (`ASK-1`): nghĩa nghiệp vụ là của
   người dùng. Đảo quyết định = thêm dòng mục 6 mới, không xoá dòng cũ. Người dùng **báo lỗi**
-  thì chờ duyệt trước khi sửa từ điển (`FIX`, `4s` mục 0.3).
+  thì chờ duyệt trước khi sửa từ điển (`FIX`, `4s` mục 0.3) — báo lỗi mà còn mơ hồ nghĩa từ thì
+  gộp: một câu hỏi, mỗi cách hiểu mang sẵn dòng từ điển đề xuất.
 - Từ điển là của con người. Nghĩa lấy thẳng từ code hay schema thì agent ghi và báo một dòng.
   Nghĩa phải chọn giữa hai cách hiểu thì người chốt, ghi tên vào mục 6.
 - Người đọc từ điển không bắt buộc biết code. Câu nào chỉ dev hiểu thì câu đó viết lại.

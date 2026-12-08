@@ -76,7 +76,7 @@ Không có bảng này thì các mã dưới đây không tra được ở đâu
 |:---|:---|:---|
 | `LEX` | cổng từ điển: đọc `LEXICON.md` trước mọi task code | `4s` mục 0.1 |
 | `ASK` | cổng hỏi lại: `ASK-1` nghĩa từ, `ASK-2` ranh giới hành vi, `ASK-3` phạm vi nơi sửa | `4s` mục 0.2, `4s-interview` mục 2 |
-| `FIX` | cổng báo lỗi: chẩn đoán + đề xuất, chờ duyệt rồi mới sửa | `4s` mục 0.3 |
+| `FIX` | cổng báo lỗi: chẩn đoán + đề xuất, chờ duyệt rồi mới sửa. Báo lỗi mà còn mơ hồ thì gộp: đọc code, rồi hỏi một câu có sẵn đề xuất cho từng cách hiểu | `4s` mục 0.3 |
 | `RUN` | cổng lệnh có ghi: kể tên file nó chạm, có đường lui, không dùng lệnh ghi để trả lời câu hỏi | `4s` mục 0.4 |
 | `FLOW` | luồng năm bước: HỎI → CHỐT → LÀM → KIỂM → GHI LẠI | `4s-flow` mục 1 |
 | `GATE` | hỏi dồn một chỗ: mọi câu hỏi thuộc bước 1 | `4s-flow` mục 2 |
@@ -110,7 +110,7 @@ Không có bảng này thì các mã dưới đây không tra được ở đâu
 |:---|:---|
 | Nó hỏi nhiều quá | Đó là hỏi dồn một chỗ, để khỏi sửa lại code vừa viết. Gõ `cứ làm theo đề xuất` |
 | Nó cứ đòi tạo `LEXICON.md` | Đúng luật. Chạy `/4s-lexicon` một lần, sau đó nó thôi nhắc |
-| Nó báo lỗi mà không sửa | Đúng luật. Gõ `sửa đi` để duyệt |
+| Nó báo lỗi mà không sửa | Đúng luật. Gõ `sửa đi` để duyệt. Còn mơ hồ thì nó hỏi một câu kèm sẵn đề xuất cho từng cách hiểu, gõ `a` là xong |
 | Nó sửa sai hướng | Gõ `dừng, mình muốn ...` rồi nói lại. Đừng để nó sửa tiếp trên nền cái sai |
 | Nó commit mà mình không muốn | Gõ `đừng commit` — nó thôi tới hết phiên, mỗi lượt chỉ báo "chưa commit" |
 | Trả lời lan man, quên việc cũ | Phiên đã dài. Gõ `/4s-flow` để nó nói nên làm gì tiếp, thường là mở phiên mới |

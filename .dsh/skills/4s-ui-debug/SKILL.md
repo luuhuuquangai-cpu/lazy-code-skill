@@ -48,6 +48,9 @@ Có bằng chứng ở mục 2 rồi thì **chưa được sửa**. Trình bày 
 Không có công cụ trình duyệt để tự kiểm lại (mục 1) thì nêu rõ ngay từ đây, để người dùng biết
 là sẽ phải tự xác nhận sau khi sửa.
 
+Bug UI mà còn mơ hồ (nghi hai cách hiểu, nghi hai chỗ sửa) thì không trình bày rồi chờ duyệt trống:
+gộp theo `4s` mục 0.3 — đọc code trước, rồi hỏi một câu, mỗi cách hiểu mang sẵn bản sửa đề xuất.
+
 ## 4. Sửa (sau khi được duyệt)
 
 - Sửa tận gốc, một chỗ (`S2`). Không chồng thêm `!important` hay `z-index: 9999` để che lỗi.
