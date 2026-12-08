@@ -16,3 +16,6 @@ auth.err
 
 # Bản sao lưu chụp tay trước khi sửa skill toàn máy
 backup-global-skills-*.zip
+
+# Bản clone công cụ bên thứ ba, giữ nguyên lịch sử git riêng của nó
+SkillEvaluator/
