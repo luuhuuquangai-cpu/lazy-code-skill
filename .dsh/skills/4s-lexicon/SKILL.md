@@ -1,4 +1,4 @@
-﻿---
+---
 name: 4s-lexicon
 description: >
   Tạo và bảo trì LEXICON.md ở gốc repo: từ điển chung viết bằng lời đời thường để người không
