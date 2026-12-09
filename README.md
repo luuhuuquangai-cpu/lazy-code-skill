@@ -14,6 +14,68 @@ Nó hỏi mà bạn không muốn chọn →  cứ làm theo đề xuất
 Nó chẩn đoán xong, đồng ý     →  sửa đi
 ```
 
+## Chín skill, một chuỗi
+
+Không phải chín thứ ngang hàng. Có **một luật nền chạy suốt**, **một bộ đếm bước**, và bảy công cụ
+gắn vào đúng chỗ của chúng.
+
+![Sơ đồ: 4s là luật nền, 4s-flow chia một việc thành năm bước, bốn skill còn lại là công cụ ngoài chuỗi](docs/so-do-4s.svg)
+
+*`4s` chạy suốt mà bạn không phải gõ. `4s-flow` chia một việc thành năm bước, mỗi bước một skill.
+Bốn skill dưới cùng là công cụ gọi khi cần, không nằm trên đường đi của một việc.*
+
+Bản chữ, để chép vào ghi chú hoặc đọc ở nơi không xem được ảnh:
+
+```
+4s   luật nền, luôn bật — không gõ, không tắt
+ │
+ └─ 4s-flow   quyết định đang ở bước nào
+     │
+     ├─ bước 1  HỎI   →  4s-interview   hỏi dồn một lượt
+     ├─ bước 2  CHỐT  →  4s-lexicon     ghi nghĩa vào LEXICON.md
+     ├─ bước 3  LÀM   →  code theo S1–S4
+     ├─ bước 4  KIỂM  →  4s-review      soát đúng phần vừa đổi
+     └─ bước 5  GHI   →  4s-lexicon + commit (4s mục 11)
+
+Ngoài chuỗi:  4s-check (cả repo) · 4s-debt (nợ) · 4s-ui-debug (bug UI) · 4s-help (tra)
+```
+
+### Đọc chuỗi này thế nào
+
+**`4s` là thứ duy nhất chạy 100% thời gian.** Bạn không gõ nó, không tắt nó. Nó là bộ luật mà bảy
+skill kia chỉ trỏ về — muốn sửa một luật thì mở đúng file gốc, không chép lại.
+
+**`4s-flow` là bộ đếm bước.** Nó không sửa code, không sửa từ điển; nó chỉ nói đang ở bước nào và
+được làm gì. Lú giữa phiên thì gõ nó.
+
+**Năm bước là đường đi của một việc.** Hỏi trước, chốt nghĩa, rồi mới viết. Bước 3 không được bắt
+đầu khi còn chỗ phải đoán — vì sửa khi chưa hiểu đúng yêu cầu là việc đắt nhất.
+
+**Bốn skill ngoài chuỗi không phải bước nào cả.** Chúng là công cụ gọi khi cần, không nằm trên
+đường đi của một việc.
+
+### Khi nào gõ cái nào
+
+| Skill | Gõ khi | Không gõ khi |
+|:---|:---|:---|
+| `4s` | không bao giờ — luôn bật | — |
+| `4s-flow` | bắt đầu việc lớn, hoặc thấy lú | việc đã rõ, gói trong một file |
+| `4s-interview` | yêu cầu mơ hồ, một từ hiểu hai kiểu | agent đã hỏi dồn xong |
+| `4s-lexicon` | dự án chưa có `LEXICON.md` | từ điển đã khớp code |
+| `4s-review` | trước mỗi merge | đang giữa việc |
+| `4s-check` | nhận repo lạ, hoặc định kỳ | vừa sửa xong một chỗ — dùng `4s-review` |
+| `4s-debt` | muốn biết đang nợ gì | — |
+| `4s-ui-debug` | bug giao diện, vỡ layout | bug logic, bug dữ liệu |
+| `4s-help` | lần đầu dùng, không biết bắt đầu từ đâu | đã quen rồi thì thừa |
+
+### Thực tế bạn sẽ dùng cái nào
+
+**Ba skill này gánh gần hết giá trị:** `4s` chạy ngầm mọi lúc mà bạn không phải làm gì,
+`4s-review` là thứ bạn gõ nhiều thứ hai, `4s-lexicon` chạy một lần cho mỗi dự án. Sáu cái còn lại là
+công cụ chuyên dụng — đúng việc thì gọi, không thì thôi.
+
+Không cần nhớ chín cái tên. Chỉ cần nhớ **một lệnh `/4s-help`** khi không biết bắt đầu từ đâu.
+
 ## 30 giây hiểu bộ này
 
 | Câu hỏi | Trả lời |
