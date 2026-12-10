@@ -60,7 +60,8 @@ gộp theo `4s` mục 0.3 — đọc code trước, rồi hỏi một câu, mỗ
 
 ## 5. Báo cáo cần có khi xong
 
-- **Nguyên nhân:** một hai câu, kèm bằng chứng (file:dòng, rule CSS, dòng console).
+- **Nguyên nhân:** một hai câu lời thường, bằng chứng để trong ngoặc ngay sau (file:dòng, rule CSS,
+  dòng console). Bằng chứng không thay cho lời giải thích (`4s` mục 8.1).
 - **Đã sửa:** file:dòng.
 - **Đã kiểm lại:** màn hình và trạng thái đã thử, ảnh trước và sau nếu có.
 - **Chưa kiểm:** trình duyệt, breakpoint hay dữ liệu chưa thử.

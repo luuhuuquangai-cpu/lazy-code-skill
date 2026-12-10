@@ -114,6 +114,7 @@ Không có bảng này thì các mã dưới đây không tra được ở đâu
 | Nó sửa sai hướng | Gõ `dừng, mình muốn ...` rồi nói lại. Đừng để nó sửa tiếp trên nền cái sai |
 | Nó commit mà mình không muốn | Gõ `đừng commit` — nó thôi tới hết phiên, mỗi lượt chỉ báo "chưa commit" |
 | Trả lời lan man, quên việc cũ | Phiên đã dài. Gõ `/4s-flow` để nó nói nên làm gì tiếp, thường là mở phiên mới |
+| Trả lời khó hiểu, nhiều mã luật | Đúng chỗ cần sửa: `4s` mục 8.1 là luật về cách giải thích. Mã luật phải đứng sau lời thường, mỗi thuật ngữ kèm một câu nói hậu quả thật |
 | Gõ `/4s-help` không ra gì | Skill chỉ đọc lúc khởi động: đóng agent, mở lại. Vẫn không ra thì cài lại Bước 2 ở README |
 | Muốn bỏ hẳn 4S | Nói `stop 4s`. Bật lại: `/4s` |
 

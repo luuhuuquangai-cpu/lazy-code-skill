@@ -93,6 +93,8 @@ Mẫu một vòng:
 
 ## 5. Cách đặt câu cho dễ trả lời
 
+- **Câu hỏi cũng là câu trả lời cho người dùng, nên viết theo `4s` mục 8.1:** câu đủ ý, không mã
+  luật, không từ nội bộ của bộ skill.
 - **Đặt câu sao cho gõ "ừ" là đồng ý đề xuất.** Đây là mẹo giảm mệt nhiều nhất: người dùng chỉ phải gật
   hoặc sửa một chữ, không phải viết cả đoạn.
 - **Hai đến ba lựa chọn lấy từ chính code** (tên bảng, tên hàm, nhánh `if` đang có), không bịa ra

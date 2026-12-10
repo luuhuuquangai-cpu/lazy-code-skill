@@ -109,7 +109,8 @@ không nêu "khi nào phải nâng cấp" → WARN. Danh sách đầy đủ: ski
 
 ## 4. Đầu ra
 
-Tiếng Việt đơn giản, câu ngắn. Giải thích thuật ngữ ở lần đầu dùng.
+Tiếng Việt đơn giản, câu đủ ý. Giải thích thuật ngữ ở lần đầu dùng. Mã luật đứng **sau** lời
+thường, không đứng trước tiêu đề phát hiện (`4s` mục 8.1).
 
 Mở đầu: `Repo này làm gì:` hai ba câu.
 
@@ -122,7 +123,7 @@ Rồi ba nhóm, quan trọng trước, bỏ nhóm rỗng:
 nhiêu. Mỗi phát hiện đủ bốn phần, mỗi phần một hai câu:
 
 ```
-2. [C3 S3] Use Case tự gọi DB (src/usecase/tao_don.js:1)
+2. Hàm tạo đơn tự gọi thẳng DB nên không test được (src/usecase/tao_don.js:1) — S3
    - Đây là gì: hàm tạo đơn hàng, được controller gọi khi khách bấm đặt hàng.
    - Vấn đề: nó import thẳng ../db/client, nên không test được nếu không có DB thật,
      và đổi DB là phải sửa cả logic đơn hàng.

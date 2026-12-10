@@ -28,7 +28,9 @@ Mỗi kết quả là một dòng nợ. Bỏ kết quả không phải món nợ
 
 Một dòng mỗi món nợ, nhóm theo file:
 
-`<file>:<dòng> [mã luật]. giới hạn: <giới hạn đang chấp nhận>. nâng cấp khi: <điều kiện>.`
+`<file>:<dòng> — đang làm tắt: <việc gì>. Chấp nhận vì: <giới hạn>. Sửa khi: <điều kiện>. [mã luật]`
+
+Mô tả viết bằng lời thường, mã luật để cuối dòng chỉ để tra (`4s` mục 8.1).
 
 Cú pháp comment là `shortcut: [mã luật] <giới hạn>, <khi nào phải nâng cấp>`, nên lấy thẳng từ
 comment. Comment không ghi mã luật thì đoán từ nội dung (`S1` tách việc, `S2` gom chỗ, `S3` tầng,

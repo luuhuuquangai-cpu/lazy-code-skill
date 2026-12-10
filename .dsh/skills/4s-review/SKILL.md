@@ -63,7 +63,8 @@ Muốn kiểm cả repo thì dùng `4s-check`.
 
 ## 4. Đầu ra
 
-Tiếng Việt đơn giản, câu ngắn. Giải thích thuật ngữ ở lần đầu dùng.
+Tiếng Việt đơn giản, câu đủ ý. Giải thích thuật ngữ ở lần đầu dùng. Mã luật đứng **sau** lời
+thường, không đứng trước tiêu đề phát hiện (`4s` mục 8.1).
 
 Mở đầu: `Thay đổi này làm gì:` hai ba câu, kèm đang review cái gì (vd `git diff main...HEAD`).
 
@@ -77,7 +78,7 @@ Rồi ba nhóm, bỏ nhóm rỗng:
 Đánh số xuyên suốt. Mỗi phát hiện đủ bốn phần, mỗi phần một hai câu:
 
 ```
-1. [S4] Gửi lệnh thất bại mà không ai biết (src/mqtt/gui_lenh.js:31-34)
+1. Bấm nút tắt mà thiết bị không tắt, và log không có dòng nào (src/mqtt/gui_lenh.js:31-34) — S4
    - Đây là gì: hàm gửi lệnh bật tắt tới thiết bị qua MQTT.
    - Vấn đề: catch nuốt lỗi và trả null. Mất kết nối broker thì nút bấm vẫn báo thành công.
    - Sửa: console.error('[mqtt.guiLenh] Gửi lệnh thất bại:', err.message); return { ok: false }.
